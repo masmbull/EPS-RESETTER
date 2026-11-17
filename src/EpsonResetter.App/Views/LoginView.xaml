@@ -4,89 +4,625 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d"
-             d:DesignHeight="520" d:DesignWidth="420">
+             d:DesignHeight="640" d:DesignWidth="1120">
+
+    <UserControl.Resources>
+        <!-- Local palette -->
+        <SolidColorBrush x:Key="Brush.FieldLabel" Color="#991B1B" />
+        <SolidColorBrush x:Key="Brush.FieldHint" Color="#C27171" />
+        <SolidColorBrush x:Key="Brush.InputBg" Color="#FEF2F2" />
+        <SolidColorBrush x:Key="Brush.InputBorder" Color="#FCA5A5" />
+
+        <!-- Vector glyphs -->
+        <StreamGeometry x:Key="Icon.UserHead">M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z</StreamGeometry>
+        <StreamGeometry x:Key="Icon.Lock">M19 11H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2z M7 11V7a5 5 0 0 1 10 0v4</StreamGeometry>
+        <StreamGeometry x:Key="Icon.Eye">M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z</StreamGeometry>
+        <StreamGeometry x:Key="Icon.EyeOff">M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24 M2 2l20 20</StreamGeometry>
+        <StreamGeometry x:Key="Icon.ShieldCheck">M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z M9 12l2 2 4-4</StreamGeometry>
+        <StreamGeometry x:Key="Icon.ArrowRight">M5 12h14 M12 5l7 7-7 7</StreamGeometry>
+
+        <!-- Icon input field -->
+        <Style x:Key="IconTextBox" TargetType="TextBox">
+            <Setter Property="FontSize" Value="13.5" />
+            <Setter Property="Foreground" Value="{StaticResource Brush.TextPrimary}" />
+            <Setter Property="CaretBrush" Value="{StaticResource Brush.Accent}" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                    <Border x:Name="Root"
+                            Background="{StaticResource Brush.InputBg}"
+                            BorderBrush="{StaticResource Brush.InputBorder}"
+                            BorderThickness="1.2"
+                            CornerRadius="9"
+                            Height="44"
+                            SnapsToDevicePixels="True">
+                        <Grid>
+                            <Path x:Name="Lead"
+                                  Width="17" Height="17"
+                                  Stretch="Uniform"
+                                  Stroke="{StaticResource Brush.AccentHover}"
+                                  StrokeThickness="1.8"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                  StrokeLineJoin="Round"
+                                  Fill="Transparent"
+                                  Data="{StaticResource Icon.UserHead}"
+                                  HorizontalAlignment="Left"
+                                  VerticalAlignment="Center"
+                                  Margin="13,0,0,0" />
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          VerticalAlignment="Center"
+                                          Margin="44,0,14,0" />
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource Brush.Accent}" />
+                            <Setter TargetName="Root" Property="Background" Value="#FFFFFF" />
+                            <Setter TargetName="Lead" Property="Stroke" Value="{StaticResource Brush.Accent}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Root" Property="Opacity" Value="0.55" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="IconPasswordBox" TargetType="PasswordBox">
+            <Setter Property="FontSize" Value="13.5" />
+            <Setter Property="Foreground" Value="{StaticResource Brush.TextPrimary}" />
+            <Setter Property="CaretBrush" Value="{StaticResource Brush.Accent}" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="PasswordBox">
+                    <Border x:Name="Root"
+                            Background="{StaticResource Brush.InputBg}"
+                            BorderBrush="{StaticResource Brush.InputBorder}"
+                            BorderThickness="1.2"
+                            CornerRadius="9"
+                            Height="44"
+                            SnapsToDevicePixels="True">
+                        <Grid>
+                            <Path x:Name="Lead"
+                                  Width="17" Height="17"
+                                  Stretch="Uniform"
+                                  Stroke="{StaticResource Brush.AccentHover}"
+                                  StrokeThickness="1.8"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                  StrokeLineJoin="Round"
+                                  Fill="Transparent"
+                                  Data="{StaticResource Icon.Lock}"
+                                  HorizontalAlignment="Left"
+                                  VerticalAlignment="Center"
+                                  Margin="13,0,0,0" />
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          VerticalAlignment="Center"
+                                          Margin="44,0,40,0" />
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource Brush.Accent}" />
+                            <Setter TargetName="Root" Property="Background" Value="#FFFFFF" />
+                            <Setter TargetName="Lead" Property="Stroke" Value="{StaticResource Brush.Accent}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Root" Property="Opacity" Value="0.55" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="IconTextBox.Password" TargetType="TextBox" BasedOn="{StaticResource IconTextBox}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                    <Border x:Name="Root"
+                            Background="{StaticResource Brush.InputBg}"
+                            BorderBrush="{StaticResource Brush.InputBorder}"
+                            BorderThickness="1.2"
+                            CornerRadius="9"
+                            Height="44"
+                            SnapsToDevicePixels="True">
+                        <Grid>
+                            <Path x:Name="Lead"
+                                  Width="17" Height="17"
+                                  Stretch="Uniform"
+                                  Stroke="{StaticResource Brush.AccentHover}"
+                                  StrokeThickness="1.8"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                  StrokeLineJoin="Round"
+                                  Fill="Transparent"
+                                  Data="{StaticResource Icon.Lock}"
+                                  HorizontalAlignment="Left"
+                                  VerticalAlignment="Center"
+                                  Margin="13,0,0,0" />
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          VerticalAlignment="Center"
+                                          Margin="44,0,14,0" />
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource Brush.Accent}" />
+                            <Setter TargetName="Root" Property="Background" Value="#FFFFFF" />
+                            <Setter TargetName="Lead" Property="Stroke" Value="{StaticResource Brush.Accent}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Eye toggle button -->
+        <Style x:Key="Reveal.Toggle" TargetType="ToggleButton">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="Chip"
+                            Background="Transparent"
+                            CornerRadius="7"
+                            Padding="7">
+                        <Grid Width="17" Height="17">
+                            <Path x:Name="EyeOpen"
+                                  Stretch="Uniform"
+                                  Stroke="{StaticResource Brush.AccentHover}"
+                                  StrokeThickness="1.8"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                  StrokeLineJoin="Round"
+                                  Fill="Transparent"
+                                  Data="{StaticResource Icon.Eye}" />
+                            <Path x:Name="EyeClosed"
+                                  Stretch="Uniform"
+                                  Stroke="{StaticResource Brush.Accent}"
+                                  StrokeThickness="1.8"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                  StrokeLineJoin="Round"
+                                  Fill="Transparent"
+                                  Visibility="Collapsed"
+                                  Data="{StaticResource Icon.EyeOff}" />
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="EyeOpen" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="EyeClosed" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Chip" Property="Background" Value="#FEE2E2" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Sign in button -->
+        <Style x:Key="SignIn.Button" TargetType="Button">
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontSize" Value="13.5" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Height" Value="46" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                    <Border x:Name="Root"
+                            Background="{StaticResource Brush.Gradient.Button}"
+                            CornerRadius="10"
+                            SnapsToDevicePixels="True">
+                        <Grid>
+                            <Border x:Name="Sheen"
+                                    Background="#FFFFFF"
+                                    Opacity="0"
+                                    CornerRadius="10" />
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Sheen" Property="Opacity" Value="0.12" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Sheen" Property="Opacity" Value="0.22" />
+                            <Setter TargetName="Root" Property="Opacity" Value="0.96" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Root" Property="Opacity" Value="0.55" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Animations -->
+        <Storyboard x:Key="Entrance.Storyboard" FillBehavior="HoldEnd">
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="LoginCard"
+                                           Storyboard.TargetProperty="Opacity"
+                                           Duration="0:0:0.45">
+                <LinearDoubleKeyFrame KeyTime="0:0:0" Value="0" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.45" Value="1" />
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="CardSlide"
+                                           Storyboard.TargetProperty="Y"
+                                           Duration="0:0:0.55">
+                <EasingDoubleKeyFrame KeyTime="0:0:0" Value="34" />
+                <EasingDoubleKeyFrame KeyTime="0:0:0.55" Value="0">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <CubicEase EasingMode="EaseOut" />
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="LogoScale"
+                                           Storyboard.TargetProperty="ScaleX"
+                                           Duration="0:0:0.6">
+                <EasingDoubleKeyFrame KeyTime="0:0:0" Value="0.6" />
+                <EasingDoubleKeyFrame KeyTime="0:0:0.6" Value="1">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <BackEase EasingMode="EaseOut" Amplitude="0.35" />
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="LogoScale"
+                                           Storyboard.TargetProperty="ScaleY"
+                                           Duration="0:0:0.6">
+                <EasingDoubleKeyFrame KeyTime="0:0:0" Value="0.6" />
+                <EasingDoubleKeyFrame KeyTime="0:0:0.6" Value="1">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <BackEase EasingMode="EaseOut" Amplitude="0.35" />
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="FormPanel"
+                                           Storyboard.TargetProperty="Opacity"
+                                           Duration="0:0:0.4" BeginTime="0:0:0.14">
+                <LinearDoubleKeyFrame KeyTime="0:0:0" Value="0" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.4" Value="1" />
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="FormSlide"
+                                           Storyboard.TargetProperty="Y"
+                                           Duration="0:0:0.5" BeginTime="0:0:0.14">
+                <EasingDoubleKeyFrame KeyTime="0:0:0" Value="18" />
+                <EasingDoubleKeyFrame KeyTime="0:0:0.5" Value="0">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <CubicEase EasingMode="EaseOut" />
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+            </DoubleAnimationUsingKeyFrames>
+        </Storyboard>
+
+        <Storyboard x:Key="LogoPulse.Storyboard" RepeatBehavior="Forever">
+            <DoubleAnimation Storyboard.TargetName="LogoGlow"
+                             Storyboard.TargetProperty="Opacity"
+                             From="0.25" To="0.75"
+                             Duration="0:0:1.6"
+                             AutoReverse="True">
+                <DoubleAnimation.EasingFunction>
+                    <SineEase EasingMode="EaseInOut" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+        </Storyboard>
+
+        <Storyboard x:Key="Spinner.Storyboard" RepeatBehavior="Forever">
+            <DoubleAnimation Storyboard.TargetName="SpinnerRotation"
+                             Storyboard.TargetProperty="Angle"
+                             From="0" To="360"
+                             Duration="0:0:0.9" />
+        </Storyboard>
+
+        <Storyboard x:Key="ErrorShake.Storyboard">
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ErrorSlide"
+                                           Storyboard.TargetProperty="X"
+                                           Duration="0:0:0.32">
+                <LinearDoubleKeyFrame KeyTime="0:0:0.00" Value="0" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.05" Value="-12" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.11" Value="12" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.17" Value="-8" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.23" Value="8" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.28" Value="-3" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.32" Value="0" />
+            </DoubleAnimationUsingKeyFrames>
+        </Storyboard>
+    </UserControl.Resources>
+
     <UserControl.InputBindings>
         <KeyBinding Key="Enter" Command="{Binding LoginCommand}" />
     </UserControl.InputBindings>
-    <Grid>
-        <!-- Full-window gradient background -->
-        <Border Background="{StaticResource Brush.Gradient.Sidebar}" />
 
-        <Border Width="400" Height="520"
-                HorizontalAlignment="Center" VerticalAlignment="Center"
-                CornerRadius="{StaticResource Corner.MD}"
-                Background="{StaticResource Brush.Gradient.Secondary}"
-                BorderBrush="{StaticResource Brush.Border}"
+    <Grid x:Name="Root">
+        <!-- Backdrop -->
+        <Border Background="{StaticResource Brush.Gradient.Sidebar}" />
+        <Ellipse Width="620" Height="620" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-200,-200,0" Opacity="0.85">
+            <Ellipse.Fill>
+                <RadialGradientBrush GradientOrigin="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+                    <GradientStop Offset="0" Color="#7F1D1D" />
+                    <GradientStop Offset="1" Color="#007F1D1D" />
+                </RadialGradientBrush>
+            </Ellipse.Fill>
+        </Ellipse>
+        <Ellipse Width="520" Height="520" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="-170,0,0,-170" Opacity="0.85">
+            <Ellipse.Fill>
+                <RadialGradientBrush GradientOrigin="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+                    <GradientStop Offset="0" Color="#991B1B" />
+                    <GradientStop Offset="1" Color="#00991B1B" />
+                </RadialGradientBrush>
+            </Ellipse.Fill>
+        </Ellipse>
+
+        <!-- Watermark printer glyph -->
+        <Path Width="420" Height="420"
+              Stretch="Uniform"
+              Stroke="#FFFFFF"
+              StrokeThickness="2.4"
+              StrokeLineJoin="Round"
+              StrokeStartLineCap="Round"
+              Fill="Transparent"
+              Data="{StaticResource Icon.Printer}"
+              HorizontalAlignment="Right"
+              VerticalAlignment="Bottom"
+              Margin="0,0,-90,-110"
+              Opacity="0.055"
+              IsHitTestVisible="False" />
+
+        <!-- Card -->
+        <Border x:Name="LoginCard"
+                Width="448"
+                CornerRadius="18"
+                Background="#FFFFFF"
+                BorderBrush="#FEE2E2"
                 BorderThickness="1"
-                SnapsToDevicePixels="True">
-            <Grid Margin="40,40,40,40">
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                SnapsToDevicePixels="True"
+                Opacity="0">
+            <Border.RenderTransform>
+                <TranslateTransform x:Name="CardSlide" Y="34" />
+            </Border.RenderTransform>
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="54"
+                                  ShadowDepth="14"
+                                  Direction="270"
+                                  Opacity="0.45"
+                                  Color="#1A0505" />
+            </Border.Effect>
+
+            <Grid Margin="40,34,40,26">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <!-- Logo / Header -->
-                <StackPanel Grid.Row="0" HorizontalAlignment="Center" Margin="0,0,0,32">
-                    <Border Width="64" Height="64"
-                            CornerRadius="{StaticResource Corner.SM}"
-                            Background="{StaticResource Brush.Accent}"
-                            VerticalAlignment="Center">
-                        <Path Width="32" Height="32" Stretch="Uniform"
-                              Fill="White" Data="{StaticResource Icon.Box}" />
-                    </Border>
-                    <TextBlock Text="EPSON" FontSize="24" FontWeight="Bold"
+                <!-- Logo -->
+                <StackPanel Grid.Row="0" HorizontalAlignment="Center">
+                    <Grid Width="86" Height="86" HorizontalAlignment="Center">
+                        <Ellipse x:Name="LogoGlow"
+                                 Width="86" Height="86"
+                                 Opacity="0.35">
+                            <Ellipse.Fill>
+                                <RadialGradientBrush GradientOrigin="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+                                    <GradientStop Offset="0" Color="#FCA5A5" />
+                                    <GradientStop Offset="1" Color="#00FCA5A5" />
+                                </RadialGradientBrush>
+                            </Ellipse.Fill>
+                        </Ellipse>
+                        <Border x:Name="LogoBox"
+                                Width="62" Height="62"
+                                CornerRadius="16"
+                                Background="{StaticResource Brush.Gradient.Button}"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                RenderTransformOrigin="0.5,0.5">
+                            <Border.RenderTransform>
+                                <ScaleTransform x:Name="LogoScale" ScaleX="0.6" ScaleY="0.6" />
+                            </Border.RenderTransform>
+                            <Border.Effect>
+                                <DropShadowEffect BlurRadius="14" ShadowDepth="4" Opacity="0.5" Color="#450A0A" />
+                            </Border.Effect>
+                            <Path Width="30" Height="30"
+                                  Stretch="Uniform"
+                                  Stroke="#FFFFFF"
+                                  StrokeThickness="1.9"
+                                  StrokeLineJoin="Round"
+                                  Fill="Transparent"
+                                  Data="{StaticResource Icon.Printer}" />
+                        </Border>
+                    </Grid>
+
+                    <TextBlock Text="EPSON RESETTER"
+                               FontSize="20"
+                               FontWeight="Bold"
                                Foreground="{StaticResource Brush.TextPrimary}"
-                               HorizontalAlignment="Center" Margin="0,16,0,4" />
-                    <TextBlock Text="RESETTER"
-                               FontSize="12" FontWeight="SemiBold"
+                               HorizontalAlignment="Center"
+                               Margin="0,14,0,0" />
+                    <Border Background="{StaticResource Brush.AccentSoft}"
+                            BorderBrush="#FECACA"
+                            BorderThickness="1"
+                            CornerRadius="10"
+                            HorizontalAlignment="Center"
+                            Padding="12,3"
+                            Margin="0,8,0,0">
+                        <TextBlock Text="ADMIN CONSOLE"
+                                   FontSize="9.5"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource Brush.AccentHover}" />
+                    </Border>
+                    <TextBlock Text="Sign in to manage local Epson printer maintenance."
+                               FontSize="12"
                                Foreground="{StaticResource Brush.TextSecondary}"
-                               HorizontalAlignment="Center" />
-                    <TextBlock Text="Admin Login"
-                               FontSize="11" FontWeight="SemiBold"
-                               Foreground="{StaticResource Brush.TextMuted}"
-                               HorizontalAlignment="Center" Margin="0,8,0,0" />
+                               TextWrapping="Wrap"
+                               TextAlignment="Center"
+                               HorizontalAlignment="Center"
+                               Margin="0,10,0,0"
+                               MaxWidth="330" />
                 </StackPanel>
 
-                <!-- Login Form -->
-                <StackPanel Grid.Row="1" Margin="0,0,0,24">
-                    <TextBlock Text="Username" Style="{StaticResource Text.Label}" Margin="0,0,0,6" />
-                    <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"
-                             MinHeight="34" />
+                <!-- Form -->
+                <StackPanel x:Name="FormPanel" Grid.Row="1" Margin="0,18,0,0" Opacity="0">
+                    <StackPanel.RenderTransform>
+                        <TranslateTransform x:Name="FormSlide" Y="18" />
+                    </StackPanel.RenderTransform>
 
-                    <TextBlock Text="Password" Style="{StaticResource Text.Label}" Margin="0,14,0,6" />
-                    <PasswordBox x:Name="PasswordBox"
-                                 MinHeight="34"
-                                 PasswordChanged="PasswordBox_OnPasswordChanged" />
+                    <TextBlock Text="USERNAME"
+                               FontSize="10.5"
+                               FontWeight="Bold"
+                               Foreground="{StaticResource Brush.FieldLabel}"
+                               Margin="2,0,0,6" />
+                    <TextBox x:Name="UsernameBox"
+                             Style="{StaticResource IconTextBox}"
+                             Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"
+                             TabIndex="0" />
 
-                    <TextBlock Text="{Binding Message}"
-                               Foreground="{StaticResource Brush.Danger}"
-                               FontSize="11.5"
-                               TextWrapping="Wrap"
-                               Margin="0,14,0,0"
-                               Visibility="{Binding Message, Converter={StaticResource StringToVis}}" />
+                    <TextBlock Text="PASSWORD"
+                               FontSize="10.5"
+                               FontWeight="Bold"
+                               Foreground="{StaticResource Brush.FieldLabel}"
+                               Margin="2,14,0,6" />
+                    <Grid>
+                        <PasswordBox x:Name="PasswordBox"
+                                     Style="{StaticResource IconPasswordBox}"
+                                     PasswordChanged="PasswordBox_OnPasswordChanged"
+                                     TabIndex="1" />
+                        <TextBox x:Name="RevealBox"
+                                 Style="{StaticResource IconTextBox.Password}"
+                                 Text="{Binding Password, UpdateSourceTrigger=PropertyChanged}"
+                                 Visibility="Collapsed"
+                                 TabIndex="1" />
+                        <ToggleButton x:Name="RevealToggle"
+                                      Style="{StaticResource Reveal.Toggle}"
+                                      HorizontalAlignment="Right"
+                                      VerticalAlignment="Center"
+                                      Margin="0,0,7,0"
+                                      Click="RevealToggle_OnChanged"
+                                      TabIndex="2" />
+                    </Grid>
 
-                    <Button Grid.Row="2"
-                            Style="{StaticResource Button.Primary}"
-                            Content="Login"
+                    <!-- Error banner -->
+                    <Grid x:Name="ErrorBanner"
+                          Margin="0,14,0,0"
+                          Visibility="{Binding Message, Converter={StaticResource StringToVis}}">
+                        <Grid.RenderTransform>
+                            <TranslateTransform x:Name="ErrorSlide" X="0" />
+                        </Grid.RenderTransform>
+                        <Border Background="{StaticResource Brush.DangerSoft}"
+                                BorderBrush="#FECACA"
+                                BorderThickness="1"
+                                CornerRadius="9"
+                                Padding="11,9">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0"
+                                        Width="26" Height="26"
+                                        CornerRadius="13"
+                                        Background="{StaticResource Brush.Danger}"
+                                        VerticalAlignment="Top">
+                                    <Path Width="13" Height="13"
+                                          Stretch="Uniform"
+                                          Stroke="#FFFFFF"
+                                          StrokeThickness="2"
+                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                          StrokeLineJoin="Round"
+                                          Fill="Transparent"
+                                          Data="{StaticResource Icon.Error}" />
+                                </Border>
+                                <TextBlock Grid.Column="1"
+                                           Text="{Binding Message}"
+                                           FontSize="12"
+                                           Foreground="{StaticResource Brush.Danger}"
+                                           TextWrapping="Wrap"
+                                           VerticalAlignment="Center"
+                                           Margin="10,0,0,0" />
+                            </Grid>
+                        </Border>
+                    </Grid>
+
+                    <!-- Sign in button -->
+                    <Button Style="{StaticResource SignIn.Button}"
                             Command="{Binding LoginCommand}"
-                            HorizontalAlignment="Stretch"
-                            MinHeight="40"
                             Margin="0,20,0,0"
-                            IsEnabled="{Binding !IsBusy}" />
+                            IsEnabled="{Binding !IsBusy}">
+                        <Grid>
+                            <StackPanel Orientation="Horizontal"
+                                        HorizontalAlignment="Center"
+                                        Visibility="{Binding IsBusy, Converter={StaticResource InverseBoolToVis}}">
+                                <TextBlock Text="Sign in" VerticalAlignment="Center" />
+                                <Path Width="16" Height="16"
+                                      Stretch="Uniform"
+                                      Stroke="White"
+                                      StrokeThickness="2"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                      StrokeLineJoin="Round"
+                                      Fill="Transparent"
+                                      Data="{StaticResource Icon.ArrowRight}"
+                                      Margin="10,0,0,0"
+                                      VerticalAlignment="Center" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal"
+                                        HorizontalAlignment="Center"
+                                        Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}">
+                                <Path Width="16" Height="16"
+                                      Stretch="Uniform"
+                                      Stroke="#FFFFFF"
+                                      StrokeThickness="2.1"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                      Fill="Transparent"
+                                      Data="M12 3a9 9 0 1 0 9 9"
+                                      VerticalAlignment="Center">
+                                    <Path.RenderTransform>
+                                        <RotateTransform x:Name="SpinnerRotation" CenterX="8" CenterY="8" />
+                                    </Path.RenderTransform>
+                                </Path>
+                                <TextBlock Text="Signing in…"
+                                           VerticalAlignment="Center"
+                                           Margin="10,0,0,0" />
+                            </StackPanel>
+                        </Grid>
+                    </Button>
                 </StackPanel>
 
                 <!-- Footer -->
-                <StackPanel Grid.Row="2" HorizontalAlignment="Center">
-                    <TextBlock Text="EPSON RESETTER v1.0.0"
-                               FontSize="10" FontWeight="SemiBold"
-                               Foreground="{StaticResource Brush.TextMuted}"
-                               HorizontalAlignment="Center" />
-                    <TextBlock Text="Local workspace — Windows print subsystem"
-                               FontSize="9"
-                               Foreground="{StaticResource Brush.TextMuted}"
-                               HorizontalAlignment="Center" Margin="0,2,0,0" />
-                </StackPanel>
+                <Grid Grid.Row="2" Margin="0,18,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Path Width="12" Height="12"
+                              Stretch="Uniform"
+                              Stroke="{StaticResource Brush.FieldHint}"
+                              StrokeThickness="2"
+                              StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                              StrokeLineJoin="Round"
+                              Fill="Transparent"
+                              Data="{StaticResource Icon.ShieldCheck}"
+                              VerticalAlignment="Center" />
+                        <TextBlock Text="Local account · password stored as a salted hash"
+                                   FontSize="10"
+                                   Foreground="{StaticResource Brush.FieldHint}"
+                                   VerticalAlignment="Center"
+                                   Margin="6,0,0,0" />
+                    </StackPanel>
+                    <TextBlock Grid.Column="1"
+                               Text="v1.0.0"
+                               FontSize="10"
+                               FontWeight="SemiBold"
+                               Foreground="{StaticResource Brush.FieldHint}"
+                               VerticalAlignment="Center" />
+                </Grid>
             </Grid>
         </Border>
     </Grid>

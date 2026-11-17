@@ -72,13 +72,17 @@ public partial class App : Application
             if (!services.Settings.IsAuthenticated)
             {
                 var loginVm = new LoginViewModel(services, new MessageBoxDialogService());
+                var shellContent = MainWindow.Content;
+                var loginTitle = "EPSON RESETTER — Admin Sign In";
                 loginVm.OnLoginSucceeded += () =>
                 {
-                    MainWindow.Show();
+                    loginVm.Clear();
+                    MainWindow.Content = shellContent;
+                    MainWindow.Title = $"EPSON RESETTER {VersionText}";
                     _ = _shell.InitializeAsync();
                 };
                 MainWindow.Content = new LoginView { DataContext = loginVm };
-                MainWindow.Title = "EPSON RESETTER v1.0.0 — Admin Login";
+                MainWindow.Title = loginTitle;
                 MainWindow.Show();
             }
             else
