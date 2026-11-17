@@ -372,7 +372,7 @@
                                 VerticalAlignment="Center"
                                 Margin="2,0,0,0">
                             <Border.RenderTransform>
-                                <TranslateTransform x:Name="KnobSlide" X="0" />
+                                <TranslateTransform X="0" />
                             </Border.RenderTransform>
                             <Border.Effect>
                                 <DropShadowEffect Color="#777777"
@@ -387,13 +387,18 @@
                         <Trigger Property="IsChecked" Value="True">
                             <Setter TargetName="Track" Property="Background" Value="#5FDD54" />
                             <Setter TargetName="Track" Property="BorderBrush" Value="#3FBE37" />
+                            <Setter TargetName="Knob" Property="RenderTransform">
+                                <Setter.Value>
+                                    <TranslateTransform X="22" />
+                                </Setter.Value>
+                            </Setter>
                             <Trigger.EnterActions>
                                 <BeginStoryboard>
                                     <Storyboard>
-                                        <DoubleAnimation Storyboard.TargetName="KnobSlide"
-                                                         Storyboard.TargetProperty="X"
+                                        <DoubleAnimation Storyboard.TargetName="Knob"
+                                                         Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
                                                          From="0" To="22"
-                                                         Duration="0:0:0.3">
+                                                         Duration="0:0:0.25">
                                             <DoubleAnimation.EasingFunction>
                                                 <CubicEase EasingMode="EaseOut" />
                                             </DoubleAnimation.EasingFunction>
@@ -403,13 +408,18 @@
                             </Trigger.EnterActions>
                         </Trigger>
                         <Trigger Property="IsChecked" Value="False">
+                            <Setter TargetName="Knob" Property="RenderTransform">
+                                <Setter.Value>
+                                    <TranslateTransform X="0" />
+                                </Setter.Value>
+                            </Setter>
                             <Trigger.EnterActions>
                                 <BeginStoryboard>
                                     <Storyboard>
-                                        <DoubleAnimation Storyboard.TargetName="KnobSlide"
-                                                         Storyboard.TargetProperty="X"
+                                        <DoubleAnimation Storyboard.TargetName="Knob"
+                                                         Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
                                                          From="22" To="0"
-                                                         Duration="0:0:0.3">
+                                                         Duration="0:0:0.25">
                                             <DoubleAnimation.EasingFunction>
                                                 <CubicEase EasingMode="EaseOut" />
                                             </DoubleAnimation.EasingFunction>
