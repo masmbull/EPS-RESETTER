@@ -4,6 +4,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
              d:DesignHeight="820" d:DesignWidth="1040">
     <Grid Margin="26,22,26,26">
         <Grid.RowDefinitions>
@@ -118,10 +119,14 @@
                                TextWrapping="Wrap"
                                Margin="0,6,0,0" />
                     <Button Style="{StaticResource Button.Secondary}"
-                            Content="Read counter"
                             Command="{Binding ReadCounterCommand}"
                             HorizontalAlignment="Left"
-                            Margin="0,14,0,0" />
+                            Margin="0,14,0,0">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="Water" Width="16" Height="16" VerticalAlignment="Center" />
+                            <TextBlock Text="Read counter" Margin="8,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
                 </StackPanel>
             </Border>
 
@@ -145,10 +150,14 @@
                               Margin="0,0,0,14" />
 
                     <Button Style="{StaticResource Button.Primary}"
-                            Content="Check reset eligibility"
                             Command="{Binding EvaluateEligibilityCommand}"
                             HorizontalAlignment="Left"
-                            Margin="0,0,0,14" />
+                            Margin="0,0,0,14">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="CheckCircle" Width="16" Height="16" VerticalAlignment="Center" />
+                            <TextBlock Text="Check reset eligibility" Margin="8,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
 
                     <Border Padding="12" CornerRadius="6">
                         <Border.Style>

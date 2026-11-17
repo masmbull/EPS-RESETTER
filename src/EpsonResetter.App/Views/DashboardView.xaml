@@ -4,6 +4,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
              d:DesignHeight="720" d:DesignWidth="1040">
     <Grid Margin="26,22,26,26">
         <Grid.RowDefinitions>
@@ -29,69 +30,91 @@
                            Style="{StaticResource Section.Subtitle}" />
             </StackPanel>
 
-            <Button Grid.Column="2"
-                    Style="{StaticResource Button.Secondary}"
-                    Content="Rescan printers"
-                    Command="{Binding RefreshCommand}"
-                    HorizontalAlignment="Right"
-                    VerticalAlignment="Center"
-                    Margin="0,0,0,0" />
+            <Grid Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <Button Style="{StaticResource Button.Secondary}"
+                        Command="{Binding RefreshCommand}">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="Refresh" Width="15" Height="15" VerticalAlignment="Center" />
+                        <TextBlock Text="Rescan printers" Margin="8,0,0,0" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+            </Grid>
         </Grid>
 
         <!-- STAT CARDS -->
         <UniformGrid Grid.Row="1" Columns="4" Margin="0,0,0,16">
             <Border Style="{StaticResource Card}" Margin="0,0,8,0">
-                <StackPanel>
-                    <TextBlock Text="Printers" Style="{StaticResource Card.HeaderLabel}" />
-                    <TextBlock Text="{Binding TotalPrinters}"
-                               FontSize="28"
-                               FontWeight="SemiBold"
-                               Foreground="{StaticResource Brush.TextPrimary}"
-                               Margin="0,6,0,0" />
-                    <TextBlock Text="{Binding LastScanText}" Style="{StaticResource Text.Hint}" Margin="0,4,0,0" />
-                </StackPanel>
+                <Grid>
+                    <StackPanel>
+                        <TextBlock Text="Printers" Style="{StaticResource Card.HeaderLabel}" />
+                        <TextBlock Text="{Binding TotalPrinters}"
+                                   FontSize="30"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource Brush.TextPrimary}"
+                                   Margin="0,6,0,0" />
+                        <TextBlock Text="{Binding LastScanText}" Style="{StaticResource Text.Hint}" Margin="0,4,0,0" />
+                    </StackPanel>
+                    <Border Width="44" Height="44" CornerRadius="12" Background="{StaticResource Brush.AccentSoft}" HorizontalAlignment="Right" VerticalAlignment="Top">
+                        <materialDesign:PackIcon Kind="Printer" Width="22" Height="22" Foreground="{StaticResource Brush.Accent}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                </Grid>
             </Border>
 
             <Border Style="{StaticResource Card}" Margin="0,0,8,0">
-                <StackPanel>
-                    <TextBlock Text="Epson" Style="{StaticResource Card.HeaderLabel}" />
-                    <TextBlock Text="{Binding EpsonPrinters}"
-                               FontSize="28"
-                               FontWeight="SemiBold"
-                               Foreground="{StaticResource Brush.Accent}"
-                               Margin="0,6,0,0" />
-                    <TextBlock Text="Identified from the printer and driver name"
-                               Style="{StaticResource Text.Hint}"
-                               Margin="0,4,0,0" />
-                </StackPanel>
+                <Grid>
+                    <StackPanel>
+                        <TextBlock Text="Epson" Style="{StaticResource Card.HeaderLabel}" />
+                        <TextBlock Text="{Binding EpsonPrinters}"
+                                   FontSize="30"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource Brush.Accent}"
+                                   Margin="0,6,0,0" />
+                        <TextBlock Text="Identified from the printer and driver name"
+                                   Style="{StaticResource Text.Hint}"
+                                   Margin="0,4,0,0" />
+                    </StackPanel>
+                    <Border Width="44" Height="44" CornerRadius="12" Background="{StaticResource Brush.AccentSoft}" HorizontalAlignment="Right" VerticalAlignment="Top">
+                        <materialDesign:PackIcon Kind="CheckCircle" Width="22" Height="22" Foreground="{StaticResource Brush.Accent}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                </Grid>
             </Border>
 
             <Border Style="{StaticResource Card}" Margin="0,0,8,0">
-                <StackPanel>
-                    <TextBlock Text="Network" Style="{StaticResource Card.HeaderLabel}" />
-                    <TextBlock Text="{Binding NetworkPrinters}"
-                               FontSize="28"
-                               FontWeight="SemiBold"
-                               Foreground="{StaticResource Brush.TextPrimary}"
-                               Margin="0,6,0,0" />
-                    <TextBlock Text="Printers on a TCP/IP port"
-                               Style="{StaticResource Text.Hint}"
-                               Margin="0,4,0,0" />
-                </StackPanel>
+                <Grid>
+                    <StackPanel>
+                        <TextBlock Text="Network" Style="{StaticResource Card.HeaderLabel}" />
+                        <TextBlock Text="{Binding NetworkPrinters}"
+                                   FontSize="30"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource Brush.TextPrimary}"
+                                   Margin="0,6,0,0" />
+                        <TextBlock Text="Printers on a TCP/IP port"
+                                   Style="{StaticResource Text.Hint}"
+                                   Margin="0,4,0,0" />
+                    </StackPanel>
+                    <Border Width="44" Height="44" CornerRadius="12" Background="{StaticResource Brush.AccentSoft}" HorizontalAlignment="Right" VerticalAlignment="Top">
+                        <materialDesign:PackIcon Kind="Lan" Width="22" Height="22" Foreground="{StaticResource Brush.Accent}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                </Grid>
             </Border>
 
             <Border Style="{StaticResource Card}" Margin="0,0,0,0">
-                <StackPanel>
-                    <TextBlock Text="Offline or error" Style="{StaticResource Card.HeaderLabel}" />
-                    <TextBlock Text="{Binding OfflinePrinters}"
-                               FontSize="28"
-                               FontWeight="SemiBold"
-                               Foreground="{StaticResource Brush.Danger}"
-                               Margin="0,6,0,0" />
-                    <TextBlock Text="Reported by the print spooler"
-                               Style="{StaticResource Text.Hint}"
-                               Margin="0,4,0,0" />
-                </StackPanel>
+                <Grid>
+                    <StackPanel>
+                        <TextBlock Text="Offline or error" Style="{StaticResource Card.HeaderLabel}" />
+                        <TextBlock Text="{Binding OfflinePrinters}"
+                                   FontSize="30"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource Brush.Danger}"
+                                   Margin="0,6,0,0" />
+                        <TextBlock Text="Reported by the print spooler"
+                                   Style="{StaticResource Text.Hint}"
+                                   Margin="0,4,0,0" />
+                    </StackPanel>
+                    <Border Width="44" Height="44" CornerRadius="12" Background="{StaticResource Brush.DangerSoft}" HorizontalAlignment="Right" VerticalAlignment="Top">
+                        <materialDesign:PackIcon Kind="AlertOutline" Width="22" Height="22" Foreground="{StaticResource Brush.Danger}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                </Grid>
             </Border>
         </UniformGrid>
 
@@ -113,11 +136,15 @@
                                        Margin="0,4,0,0" />
                         </StackPanel>
                         <Button Style="{StaticResource Button.Ghost}"
-                                Content="View all"
                                 Command="{Binding OpenHistoryCommand}"
                                 HorizontalAlignment="Right"
                                 VerticalAlignment="Top"
-                                Margin="0,-4,0,0" />
+                                Margin="0,-8,-8,0">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="View all" VerticalAlignment="Center" />
+                                <materialDesign:PackIcon Kind="ArrowRight" Width="14" Height="14" VerticalAlignment="Center" Margin="6,0,0,0" />
+                            </StackPanel>
+                        </Button>
                     </Grid>
 
                     <ItemsControl Grid.Row="1" ItemsSource="{Binding RecentActivity}" Margin="0,12,0,0">
@@ -196,15 +223,23 @@
                                Margin="0,0,0,16" />
 
                     <Button Style="{StaticResource Button.Secondary}"
-                            Content="Open printer list"
                             Command="{Binding OpenPrintersCommand}"
                             HorizontalAlignment="Left"
-                            Margin="0,0,0,8" />
+                            Margin="0,0,0,8">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="Printer" Width="16" Height="16" VerticalAlignment="Center" />
+                            <TextBlock Text="Open printer list" Margin="8,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
 
                     <Button Style="{StaticResource Button.Ghost}"
-                            Content="Open settings"
                             Command="{Binding OpenSettingsCommand}"
-                            HorizontalAlignment="Left" />
+                            HorizontalAlignment="Left">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="Cog" Width="16" Height="16" VerticalAlignment="Center" />
+                            <TextBlock Text="Open settings" Margin="8,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
                 </StackPanel>
             </Border>
         </Grid>

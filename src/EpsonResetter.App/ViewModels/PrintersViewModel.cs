@@ -151,4 +151,10 @@ public sealed partial class PrintersViewModel : ViewModelBase, INavigationPage
         ConnectionFilter = "All";
         OnlyEpson = false;
     }
+
+    [RelayCommand]
+    private void ClearSearch()
+    {
+        SearchText = string.Empty;
+    }
 }

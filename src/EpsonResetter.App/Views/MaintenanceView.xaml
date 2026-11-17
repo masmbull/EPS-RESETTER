@@ -4,6 +4,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
              d:DesignHeight="720" d:DesignWidth="1040">
     <Grid Margin="26,22,26,26">
         <Grid.RowDefinitions>
@@ -66,9 +67,13 @@
                                Margin="0,6,0,12"
                                TextWrapping="Wrap" />
                     <Button Style="{StaticResource Button.Secondary}"
-                            Content="Open queue"
                             Command="{Binding OpenQueueCommand}"
-                            HorizontalAlignment="Left" />
+                            HorizontalAlignment="Left">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="FormatListBulleted" Width="16" Height="16" VerticalAlignment="Center" />
+                            <TextBlock Text="Open queue" Margin="8,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
                 </StackPanel>
             </Border>
 
@@ -80,9 +85,13 @@
                                Margin="0,6,0,12"
                                TextWrapping="Wrap" />
                     <Button Style="{StaticResource Button.Secondary}"
-                            Content="Open properties"
                             Command="{Binding OpenPropertiesCommand}"
-                            HorizontalAlignment="Left" />
+                            HorizontalAlignment="Left">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="Wrench" Width="16" Height="16" VerticalAlignment="Center" />
+                            <TextBlock Text="Open properties" Margin="8,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
                 </StackPanel>
             </Border>
 
@@ -94,9 +103,13 @@
                                Margin="0,6,0,12"
                                TextWrapping="Wrap" />
                     <Button Style="{StaticResource Button.Secondary}"
-                            Content="Print test page"
                             Command="{Binding PrintTestPageCommand}"
-                            HorizontalAlignment="Left" />
+                            HorizontalAlignment="Left">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="Printer" Width="16" Height="16" VerticalAlignment="Center" />
+                            <TextBlock Text="Print test page" Margin="8,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
                 </StackPanel>
             </Border>
 
@@ -107,10 +120,14 @@
                                Style="{StaticResource Text.Hint}"
                                Margin="0,6,0,12"
                                TextWrapping="Wrap" />
-                    <Button Style="{StaticResource Button.Secondary}"
-                            Content="Open Web Admin"
+                    <Button Style="{StaticResource Button.Primary}"
                             Command="{Binding OpenWebAdminCommand}"
-                            HorizontalAlignment="Left" />
+                            HorizontalAlignment="Left">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="Globe" Width="16" Height="16" VerticalAlignment="Center" />
+                            <TextBlock Text="Open Web Admin" Margin="8,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
                 </StackPanel>
             </Border>
         </Grid>

@@ -11,7 +11,36 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        ClampToWorkArea();
         DataContextChanged += OnDataContextChanged;
+    }
+
+    private void ClampToWorkArea()
+    {
+        // The main window was authored 1320x900; keep it usable on smaller laptops
+        // by clamping to the current monitor's work area.
+        var maxWidth = Math.Max(900, SystemParameters.WorkArea.Width);
+        var maxHeight = Math.Max(560, SystemParameters.WorkArea.Height);
+
+        if (Width > maxWidth)
+        {
+            Width = maxWidth;
+        }
+
+        if (Height > maxHeight)
+        {
+            Height = maxHeight;
+        }
+
+        if (MinWidth > maxWidth)
+        {
+            MinWidth = maxWidth;
+        }
+
+        if (MinHeight > maxHeight)
+        {
+            MinHeight = maxHeight;
+        }
     }
 
     private void OnDataContextChanged(object sender, DependencyPropertyChangedEventArgs e)

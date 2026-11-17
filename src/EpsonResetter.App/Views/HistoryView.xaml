@@ -4,6 +4,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
              d:DesignHeight="720" d:DesignWidth="1040">
     <Grid Margin="26,22,26,26">
         <Grid.RowDefinitions>
@@ -35,12 +36,20 @@
                         VerticalAlignment="Center"
                         Orientation="Horizontal">
                 <Button Style="{StaticResource Button.Secondary}"
-                        Content="Reload"
                         Command="{Binding LoadCommand}"
-                        Margin="8,0,0,0" />
+                        Margin="8,0,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="Refresh" Width="15" Height="15" VerticalAlignment="Center" />
+                        <TextBlock Text="Reload" Margin="7,0,0,0" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
                 <Button Style="{StaticResource Button.Danger}"
-                        Content="Clear history"
-                        Command="{Binding ClearCommand}" />
+                        Command="{Binding ClearCommand}">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="DeleteOutline" Width="15" Height="15" VerticalAlignment="Center" />
+                        <TextBlock Text="Clear history" Margin="7,0,0,0" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
             </StackPanel>
         </Grid>
 
@@ -55,9 +64,32 @@
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
 
-                <TextBox Grid.Column="0"
-                         Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
-                         ToolTip="Search printer, action, model or details" />
+                <Grid Grid.Column="0" Height="40" VerticalAlignment="Center">
+                    <TextBox x:Name="SearchBox"
+                             Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                             ToolTip="Search printer, action, model or details"
+                             VerticalContentAlignment="Center"
+                             Padding="44,0,36,0" />
+                    <materialDesign:PackIcon Kind="Magnify"
+                                             Width="16" Height="16"
+                                             Foreground="{StaticResource Brush.TextSecondary}"
+                                             HorizontalAlignment="Left"
+                                             VerticalAlignment="Center"
+                                             Margin="14,0,0,0"
+                                             IsHitTestVisible="False" />
+                    <Button Style="{StaticResource Button.Ghost}"
+                            Command="{Binding ClearSearchCommand}"
+                            Width="30" Height="30"
+                            MinWidth="30"
+                            Padding="0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Margin="0,0,5,0"
+                            ToolTip="Clear search"
+                            Visibility="{Binding SearchText, Converter={StaticResource StringToVis}}">
+                        <materialDesign:PackIcon Kind="Close" Width="13" Height="13" />
+                    </Button>
+                </Grid>
 
                 <TextBlock Grid.Column="1"
                            Text="{Binding Summary}"

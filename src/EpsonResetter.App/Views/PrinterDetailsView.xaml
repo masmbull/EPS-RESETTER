@@ -4,6 +4,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
              d:DesignHeight="820" d:DesignWidth="1040">
     <Grid Margin="26,22,26,26">
         <Grid.RowDefinitions>
@@ -32,9 +33,13 @@
                            TextWrapping="Wrap"
                            Margin="0,0,0,16" />
                 <Button Style="{StaticResource Button.Secondary}"
-                        Content="Open printer list"
                         Command="{Binding BackToPrintersCommand}"
-                        HorizontalAlignment="Center" />
+                        HorizontalAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="Printer" Width="15" Height="15" VerticalAlignment="Center" />
+                        <TextBlock Text="Open printer list" Margin="8,0,0,0" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
             </StackPanel>
         </Border>
 
@@ -233,15 +238,23 @@
 
                                 <Button Grid.Column="1"
                                         Style="{StaticResource Button.Secondary}"
-                                        Content="Validate"
                                         Command="{Binding ResolveWebAdminAddressCommand}"
-                                        Margin="8,0,0,0" />
+                                        Margin="8,0,0,0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <materialDesign:PackIcon Kind="Magnify" Width="15" Height="15" VerticalAlignment="Center" />
+                                        <TextBlock Text="Validate" Margin="8,0,0,0" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Button>
 
                                 <Button Grid.Column="2"
                                         Style="{StaticResource Button.Primary}"
-                                        Content="Open Web Admin"
                                         Command="{Binding OpenWebAdminCommand}"
-                                        Margin="8,0,0,0" />
+                                        Margin="8,0,0,0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <materialDesign:PackIcon Kind="Globe" Width="15" Height="15" VerticalAlignment="Center" />
+                                        <TextBlock Text="Open Web Admin" Margin="8,0,0,0" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Button>
                             </Grid>
 
                             <TextBlock Text="{Binding WebAdminWarnings}"
@@ -254,12 +267,16 @@
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
                                         <Button Style="{StaticResource Button.Secondary}"
-                                                Content="{Binding Url}"
                                                 HorizontalAlignment="Left"
                                                 Margin="0,0,0,6"
-                                                Padding="12,6"
+                                                Padding="10,6"
                                                 Command="{Binding DataContext.OpenCandidateCommand, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}"
-                                                CommandParameter="{Binding}" />
+                                                CommandParameter="{Binding}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <materialDesign:PackIcon Kind="Globe" Width="14" Height="14" VerticalAlignment="Center" Foreground="{StaticResource Brush.TextSecondary}" />
+                                                <TextBlock Text="{Binding Url}" Margin="8,0,0,0" VerticalAlignment="Center" />
+                                            </StackPanel>
+                                        </Button>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
@@ -295,18 +312,30 @@
                             </StackPanel>
 
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
-                                <Button Style="{StaticResource Button.Secondary}"
-                                        Content="Maintenance"
-                                        Command="{Binding OpenMaintenanceCommand}"
-                                        Margin="8,0,0,0" />
-                                <Button Style="{StaticResource Button.Secondary}"
-                                        Content="Waste Ink Counter"
-                                        Command="{Binding OpenWasteInkCommand}"
-                                        Margin="8,0,0,0" />
-                                <Button Style="{StaticResource Button.Primary}"
-                                        Content="Run diagnostics"
-                                        Command="{Binding RunDiagnosticsCommand}"
-                                        Margin="8,0,0,0" />
+                                        <Button Style="{StaticResource Button.Secondary}"
+                                                Command="{Binding OpenMaintenanceCommand}"
+                                                Margin="8,0,0,0">
+                                            <StackPanel Orientation="Horizontal">
+                                                <materialDesign:PackIcon Kind="Wrench" Width="15" Height="15" VerticalAlignment="Center" />
+                                                <TextBlock Text="Maintenance" Margin="7,0,0,0" VerticalAlignment="Center" />
+                                            </StackPanel>
+                                        </Button>
+                                        <Button Style="{StaticResource Button.Secondary}"
+                                                Command="{Binding OpenWasteInkCommand}"
+                                                Margin="8,0,0,0">
+                                            <StackPanel Orientation="Horizontal">
+                                                <materialDesign:PackIcon Kind="Water" Width="15" Height="15" VerticalAlignment="Center" />
+                                                <TextBlock Text="Waste Ink Counter" Margin="7,0,0,0" VerticalAlignment="Center" />
+                                            </StackPanel>
+                                        </Button>
+                                        <Button Style="{StaticResource Button.Primary}"
+                                                Command="{Binding RunDiagnosticsCommand}"
+                                                Margin="8,0,0,0">
+                                            <StackPanel Orientation="Horizontal">
+                                                <materialDesign:PackIcon Kind="Activity" Width="15" Height="15" VerticalAlignment="Center" />
+                                                <TextBlock Text="Run diagnostics" Margin="7,0,0,0" VerticalAlignment="Center" />
+                                            </StackPanel>
+                                        </Button>
                             </StackPanel>
                         </Grid>
 

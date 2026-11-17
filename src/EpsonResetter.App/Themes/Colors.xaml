@@ -51,7 +51,7 @@
 
     <SolidColorBrush x:Key="Brush.PageBackground" Color="#FFFFFF" />
     <SolidColorBrush x:Key="Brush.Card" Color="#FFFFFF" />
-    <SolidColorBrush x:Key="Brush.Border" Color="#FCA5A5" />
+    <SolidColorBrush x:Key="Brush.Border" Color="#F2CFCF" />
     <SolidColorBrush x:Key="Brush.RowAlternate" Color="#FFF1F2" />
     <SolidColorBrush x:Key="Brush.HeaderBackground" Color="#FEF2F2" />
 

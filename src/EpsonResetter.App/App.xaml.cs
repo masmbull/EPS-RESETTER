@@ -73,7 +73,7 @@ public partial class App : Application
             {
                 var loginVm = new LoginViewModel(services, new MessageBoxDialogService());
                 var shellContent = MainWindow.Content;
-                var loginTitle = "EPSON RESETTER — Admin Sign In";
+                var loginTitle = "EPSON RESETTER - Admin Sign In";
                 loginVm.OnLoginSucceeded += () =>
                 {
                     loginVm.Clear();

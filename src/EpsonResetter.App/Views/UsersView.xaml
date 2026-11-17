@@ -4,6 +4,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
              d:DesignHeight="720" d:DesignWidth="1040">
     <Grid Margin="26,22,26,26">
         <Grid.RowDefinitions>
@@ -31,10 +32,14 @@
 
             <Button Grid.Column="2"
                     Style="{StaticResource Button.Primary}"
-                    Content="+ Add User"
                     Command="{Binding NewUserCommand}"
                     HorizontalAlignment="Right"
-                    VerticalAlignment="Center" />
+                    VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal">
+                    <materialDesign:PackIcon Kind="AccountPlus" Width="16" Height="16" VerticalAlignment="Center" />
+                    <TextBlock Text="Add User" Margin="8,0,0,0" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
         </Grid>
 
         <!-- BODY -->
@@ -95,12 +100,15 @@
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <Button Style="{StaticResource Button.Danger}"
-                                                Content="Remove"
                                                 Command="{Binding DataContext.RemoveUserCommand, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}"
                                                 CommandParameter="{Binding}"
-                                                FontSize="11"
-                                                Padding="8,4"
-                                                HorizontalAlignment="Center" />
+                                                Height="28"
+                                                MinWidth="30"
+                                                Padding="6"
+                                                HorizontalAlignment="Center"
+                                                ToolTip="Remove user">
+                                            <materialDesign:PackIcon Kind="DeleteOutline" Width="15" Height="15" />
+                                        </Button>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
@@ -157,12 +165,20 @@
 
                     <StackPanel Orientation="Horizontal" Margin="0,20,0,0">
                         <Button Style="{StaticResource Button.Primary}"
-                                Content="Save account"
-                                Command="{Binding SaveCommand}" />
+                                Command="{Binding SaveCommand}">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="ContentSave" Width="16" Height="16" VerticalAlignment="Center" />
+                                <TextBlock Text="Save account" Margin="8,0,0,0" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
                         <Button Style="{StaticResource Button.Secondary}"
-                                Content="New account"
                                 Command="{Binding NewUserCommand}"
-                                Margin="10,0,0,0" />
+                                Margin="10,0,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="Plus" Width="16" Height="16" VerticalAlignment="Center" />
+                                <TextBlock Text="New account" Margin="8,0,0,0" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
                     </StackPanel>
                 </StackPanel>
             </Border>

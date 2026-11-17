@@ -44,6 +44,12 @@ public sealed partial class HistoryViewModel : ViewModelBase, INavigationPage
     public Task ActivateAsync(object? parameter = null, CancellationToken cancellationToken = default) => LoadAsync();
 
     [RelayCommand]
+    private void ClearSearch()
+    {
+        SearchText = string.Empty;
+    }
+
+    [RelayCommand]
     private async Task LoadAsync()
     {
         IsBusy = true;

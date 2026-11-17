@@ -4,6 +4,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
              d:DesignHeight="720" d:DesignWidth="1040">
     <Grid Margin="26,22,26,26">
         <Grid.RowDefinitions>
@@ -115,12 +116,20 @@
 
                     <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
                         <Button Style="{StaticResource Button.Primary}"
-                                Content="Save settings"
-                                Command="{Binding SaveCommand}" />
+                                Command="{Binding SaveCommand}">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="ContentSave" Width="16" Height="16" VerticalAlignment="Center" />
+                                <TextBlock Text="Save settings" Margin="8,0,0,0" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
                         <Button Style="{StaticResource Button.Secondary}"
-                                Content="Restore defaults"
                                 Command="{Binding ResetDefaultsCommand}"
-                                Margin="10,0,0,0" />
+                                Margin="10,0,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="Restore" Width="16" Height="16" VerticalAlignment="Center" />
+                                <TextBlock Text="Restore defaults" Margin="8,0,0,0" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
                     </StackPanel>
 
                     <TextBlock Text="{Binding Message}"
