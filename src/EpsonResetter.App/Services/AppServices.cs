@@ -4,6 +4,7 @@ using EpsonResetter.Core.Services;
 using EpsonResetter.Core.Settings;
 using EpsonResetter.Core.WasteInk;
 using EpsonResetter.Core.WebAdmin;
+using EpsonResetter.Infrastructure.Epson;
 using EpsonResetter.Infrastructure.Launching;
 using EpsonResetter.Infrastructure.Network;
 using EpsonResetter.Infrastructure.Persistence;
@@ -38,6 +39,7 @@ public sealed class AppServices
 
         ProbeStore = new SqliteProbeStore();
         Probes = new SnmpPrinterProbe(WebAdmin);
+        WasteInkResetter = new EpsonWasteInkResetter();
     }
 
     public AppSettings Settings { get; }
@@ -73,6 +75,8 @@ public sealed class AppServices
     public IProbeStore ProbeStore { get; }
 
     public IPrinterProbe Probes { get; set; }
+
+    public IEpsonWasteInkResetter WasteInkResetter { get; set; }
 
     public void SetAuthenticated(bool value)
     {

@@ -10,6 +10,8 @@
     <BooleanToVisibilityConverter x:Key="BoolToVis" />
     <conv:InverseBoolToVisibilityConverter x:Key="InverseBoolToVis" />
     <conv:StringToVisibilityConverter x:Key="StringToVis" />
+            <conv:CountToVisibilityConverter x:Key="CountToVis" />
+            <conv:CountToVisibilityInverseConverter x:Key="CountToVisInverse" />
     <conv:IconKeyConverter x:Key="IconKey" />
 
     <!-- Corner radius -->
@@ -244,7 +246,7 @@
         <Setter Property="Padding" Value="10,0" />
         <Setter Property="FontSize" Value="11.5" />
     </Style>
-    <!-- Inputs: material outlined fields and switches -->
+    <!-- Inputs: material outlined fields -->
     <Style TargetType="TextBox" BasedOn="{StaticResource MaterialDesignOutlinedTextBox}">
         <Setter Property="FontSize" Value="12.5" />
     </Style>
@@ -257,11 +259,93 @@
         <Setter Property="FontSize" Value="12.5" />
     </Style>
 
-    <Style TargetType="CheckBox" BasedOn="{StaticResource MaterialDesignSwitchToggleButton}">
+    <Style TargetType="CheckBox" BasedOn="{StaticResource MaterialDesignCheckBox}">
         <Setter Property="FontSize" Value="12.5" />
         <Setter Property="Margin" Value="0" />
-        <Setter Property="materialDesign:CheckBoxAssist.CheckBoxSize" Value="0.7" />
+        <Setter Property="Foreground" Value="{StaticResource Brush.TextPrimary}" />
     </Style>
+
+    <!-- Switch - mrhyddenn/Uiverse (old-fish-66): 62x35 flat rounded, white track, #5fdd54 when on -->
+    <Style x:Key="Switch.Uiverse" TargetType="ToggleButton">
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Width" Value="62" />
+        <Setter Property="Height" Value="35" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="Track"
+                            Width="62"
+                            Height="35"
+                            CornerRadius="30"
+                            Background="#FFFFFF"
+                            BorderBrush="#CCCCCC"
+                            BorderThickness="1"
+                            SnapsToDevicePixels="True">
+                        <Border x:Name="Knob"
+                                Width="31"
+                                Height="31"
+                                CornerRadius="16"
+                                Background="#FFFFFF"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                Margin="1,0,0,0">
+                            <Border.RenderTransform>
+                                <TranslateTransform x:Name="KnobSlide" X="0" />
+                            </Border.RenderTransform>
+                            <Border.Effect>
+                                <DropShadowEffect Color="#999999"
+                                                  BlurRadius="6"
+                                                  ShadowDepth="2"
+                                                  Opacity="0.85"
+                                                  Direction="270" />
+                            </Border.Effect>
+                        </Border>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Track" Property="Background" Value="#5FDD54" />
+                            <Setter TargetName="Track" Property="BorderBrush" Value="Transparent" />
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="KnobSlide"
+                                                         Storyboard.TargetProperty="X"
+                                                         From="0" To="25"
+                                                         Duration="0:0:0.35">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="False">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="KnobSlide"
+                                                         Storyboard.TargetProperty="X"
+                                                         From="25" To="0"
+                                                         Duration="0:0:0.35">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Track" Property="Opacity" Value="0.45" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <!-- Data grid header/row styles -->
     <Style x:Key="DataGrid.Header" TargetType="DataGridColumnHeader">
         <Setter Property="Background" Value="{StaticResource Brush.HeaderBackground}" />

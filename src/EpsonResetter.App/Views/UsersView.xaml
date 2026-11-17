@@ -140,7 +140,7 @@
                               VerticalContentAlignment="Center" />
 
                     <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
-                        <CheckBox IsChecked="{Binding EditorIsActive}" VerticalAlignment="Center" />
+                        <ToggleButton Style="{StaticResource Switch.Uiverse}" IsChecked="{Binding EditorIsActive}" VerticalAlignment="Center" />
                         <TextBlock Text="Account is active"
                                    FontSize="12.5"
                                    Foreground="{StaticResource Brush.TextPrimary}"

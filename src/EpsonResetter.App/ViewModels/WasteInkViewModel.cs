@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using EpsonResetter.App.Services;
@@ -78,10 +79,116 @@ public sealed partial class WasteInkViewModel : ViewModelBase, INavigationPage
     [ObservableProperty]
     private ModelProfile? _profile;
 
+    [ObservableProperty]
+    private string _resetProfileName = "Not detected yet. Click 'Detect model'.";
+
+    [ObservableProperty]
+    private bool _isResetSupported;
+
+    [ObservableProperty]
+    private string _resetDetectionDetail = string.Empty;
+
+    [ObservableProperty]
+    private string _serialNumber = string.Empty;
+
+    [ObservableProperty]
+    private double? _mainWastePercent;
+
+    [ObservableProperty]
+    private double? _borderlessWastePercent;
+
+    [ObservableProperty]
+    private bool _dryRun = true;
+
+    [ObservableProperty]
+    private bool _isResetting;
+
+    [ObservableProperty]
+    private string _resetSummary = string.Empty;
+
+    [ObservableProperty]
+    private ObservableCollection<string> _resetLog = new();
+
+    public bool CanReset => IsResetSupported
+        && PadInspected
+        && OwnerAuthorised
+        && MethodConfirmed
+        && !IsResetting;
+
     partial void OnPrinterChanged(PrinterDevice? value)
     {
         HasPrinter = value is not null;
         LoadProfile();
+        _ = RefreshDetectionAsync();
+    }
+
+    private async Task RefreshDetectionAsync()
+    {
+        if (Printer is null)
+        {
+            ResetProfileName = "Select a printer first.";
+            IsResetSupported = false;
+            ResetDetectionDetail = string.Empty;
+            SerialNumber = string.Empty;
+            MainWastePercent = null;
+            BorderlessWastePercent = null;
+            NotifyCanReset();
+            return;
+        }
+
+        var detection = _services.WasteInkResetter.Detect(Printer);
+        ResetProfileName = detection.Supported
+            ? $"Supported — {detection.ProfileName}"
+            : "Not supported";
+        IsResetSupported = detection.Supported;
+        ResetDetectionDetail = detection.Supported
+            ? detection.SysDescription
+            : detection.UnsupportedReason ?? "Model not in the supported list.";
+        NotifyCanReset();
+
+        try
+        {
+            var status = await _services.WasteInkResetter.ReadStatusAsync(Printer).ConfigureAwait(true);
+            if (status.Error is not null)
+            {
+                ResetDetectionDetail = $"{ResetDetectionDetail} · Read: {status.Error}";
+                SerialNumber = string.Empty;
+                MainWastePercent = null;
+                BorderlessWastePercent = null;
+                return;
+            }
+
+            SerialNumber = status.SerialNumber ?? string.Empty;
+            MainWastePercent = status.MainWastePercent;
+            BorderlessWastePercent = status.BorderlessWastePercent;
+            if (!string.IsNullOrWhiteSpace(status.RawCounterHex))
+            {
+                ResetDetectionDetail = $"{ResetDetectionDetail} · Raw: {status.RawCounterHex}";
+            }
+        }
+        catch (Exception exception)
+        {
+            Log.Debug(exception, "Waste ink counter read failed during detection.");
+            SerialNumber = string.Empty;
+            MainWastePercent = null;
+            BorderlessWastePercent = null;
+        }
+    }
+
+    partial void OnIsResetSupportedChanged(bool value) => NotifyCanReset();
+
+    partial void OnPadInspectedChanged(bool value) => NotifyCanReset();
+
+    partial void OnOwnerAuthorisedChanged(bool value) => NotifyCanReset();
+
+    partial void OnMethodConfirmedChanged(bool value) => NotifyCanReset();
+
+    partial void OnIsResettingChanged(bool value) => NotifyCanReset();
+
+    private void NotifyCanReset()
+    {
+        OnPropertyChanged(nameof(CanReset));
+        ResetWasteInkCommand.NotifyCanExecuteChanged();
     }
 
     public Task ActivateAsync(object? parameter = null, CancellationToken cancellationToken = default)
@@ -93,7 +200,7 @@ public sealed partial class WasteInkViewModel : ViewModelBase, INavigationPage
             Printer = printer;
         }
 
-        return Task.CompletedTask;
+        return RefreshDetectionAsync();
     }
 
     private void LoadProfile()
@@ -133,6 +240,104 @@ public sealed partial class WasteInkViewModel : ViewModelBase, INavigationPage
         EligibilitySummary = "Not evaluated yet.";
         CounterText = "Not read";
         CounterMessage = "Read the counter only through a verified, permitted method.";
+    }
+
+    [RelayCommand]
+    private async Task DetectModelAsync()
+    {
+        ResetLog = new ObservableCollection<string>();
+        ResetSummary = string.Empty;
+        await RefreshDetectionAsync().ConfigureAwait(true);
+    }
+
+    [RelayCommand]
+    private async Task RefreshDetectionAndLogAsync()
+    {
+        ResetLog = new ObservableCollection<string>();
+        ResetSummary = string.Empty;
+        await RefreshDetectionAsync().ConfigureAwait(true);
+        if (IsResetSupported)
+        {
+            await RecordAsync(
+                "WasteInk.Read",
+                ActivityResult.Success,
+                $"Model: {ResetProfileName}; Serial: {SerialNumber}; Main: {MainWastePercent}%").ConfigureAwait(true);
+        }
+        else
+        {
+            await RecordAsync(
+                "WasteInk.Read",
+                ActivityResult.Unavailable,
+                ResetProfileName).ConfigureAwait(true);
+        }
+    }
+
+    [RelayCommand(CanExecute = nameof(CanReset))]
+    private async Task ResetWasteInkAsync()
+    {
+        if (Printer is null || !CanReset || IsResetting)
+        {
+            return;
+        }
+
+        var confirm = MessageBox.Show(
+            "This will send real EEPROM commands to the printer and permanently clear the waste ink counter.\n\n" +
+            "The printer's physical pads must already be replaced/serviced.\n" +
+            "The printer may require a power cycle afterwards.\n\n" +
+            "Do you want to continue?",
+            "Reset waste ink counter",
+            MessageBoxButton.YesNo,
+            MessageBoxImage.Warning) == MessageBoxResult.Yes;
+
+        if (!confirm)
+        {
+            return;
+        }
+
+        IsResetting = true;
+        ResetLog = new ObservableCollection<string>();
+        ResetSummary = "Running…";
+
+        try
+        {
+            var report = await _services.WasteInkResetter.ResetAsync(Printer, DryRun).ConfigureAwait(true);
+
+            foreach (var line in report.Log)
+            {
+                ResetLog.Add(line);
+            }
+
+            ResetSummary = report.Success
+                ? DryRun
+                    ? $"Dry run OK — {report.BytesChanged} byte(s) would change. (mode: dry-run, nothing was written)"
+                    : $"Reset complete — {report.BytesWritten} byte(s) written, counters verified at zero."
+                : $"Reset failed: {report.Error}";
+
+            await RecordAsync(
+                "WasteInk.Reset",
+                report.Success ? ActivityResult.Success : ActivityResult.Failure,
+                $"DryRun={DryRun}; Written={report.BytesWritten}; Changed={report.BytesChanged}; Model={Printer.ModelName}",
+                report.Success ? null : report.Error).ConfigureAwait(true);
+
+            if (report.Success && !DryRun)
+            {
+                await RefreshDetectionAsync().ConfigureAwait(true);
+            }
+        }
+        catch (Exception exception)
+        {
+            Log.Error(exception, "Waste ink reset failed for {Printer}.", Printer.Name);
+            ResetSummary = "Reset failed: " + exception.Message;
+            await RecordAsync(
+                "WasteInk.Reset",
+                ActivityResult.Failure,
+                exception.Message,
+                exception.Message).ConfigureAwait(true);
+        }
+        finally
+        {
+            IsResetting = false;
+        }
     }
 
     [RelayCommand]

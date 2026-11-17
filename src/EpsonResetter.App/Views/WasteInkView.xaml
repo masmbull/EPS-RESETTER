@@ -109,38 +109,120 @@
             <!-- COUNTER READING -->
             <Border Grid.Column="0" Style="{StaticResource Card.Section}" Margin="0,0,14,0">
                 <StackPanel>
-                    <TextBlock Text="Counter reading" Style="{StaticResource Card.HeaderLabel}" />
-                    <TextBlock Text="{Binding CounterText}"
-                               FontSize="30"
-                               FontWeight="SemiBold"
-                               Margin="0,10,0,0" />
-                    <TextBlock Text="{Binding CounterMessage}"
+                    <TextBlock Text="Model &amp; counters (SNMP EEPROM read)" Style="{StaticResource Card.HeaderLabel}" />
+
+                    <Border Style="{StaticResource Badge}" Margin="0,10,0,0">
+                        <TextBlock Text="{Binding ResetProfileName}"
+                                   FontSize="11.5"
+                                   FontWeight="SemiBold"
+                                   TextWrapping="Wrap" />
+                    </Border>
+                    <TextBlock Text="{Binding ResetDetectionDetail}"
                                Style="{StaticResource Text.Hint}"
                                TextWrapping="Wrap"
                                Margin="0,6,0,0" />
+
+                    <TextBlock Text="Serial number" Style="{StaticResource Text.Label}" Margin="0,14,0,2" />
+                    <TextBlock Text="{Binding SerialNumber, TargetNullValue=Not detected, FallbackValue=Not detected}"
+                               Style="{StaticResource Text.Mono}"
+                               TextWrapping="Wrap" />
+
+                    <Grid Margin="0,14,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="130" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="48" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Main pad" Style="{StaticResource Text.Label}" VerticalAlignment="Center" />
+                        <ProgressBar Grid.Column="1"
+                                     Style="{StaticResource MaterialDesignLinearProgressBar}"
+                                     Value="{Binding MainWastePercent, FallbackValue=0}"
+                                     Minimum="0" Maximum="100"
+                                     Height="10"
+                                     Margin="8,0"
+                                     VerticalAlignment="Center"
+                                     Foreground="{StaticResource Brush.Danger}" />
+                        <TextBlock Grid.Column="2" Text="{Binding MainWastePercent, TargetNullValue=—, StringFormat={}{0:F1}%}"
+                                   FontSize="11"
+                                   FontWeight="SemiBold"
+                                   HorizontalAlignment="Right"
+                                   VerticalAlignment="Center" />
+                    </Grid>
+
+                    <Grid Margin="0,8,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="130" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="48" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Borderless / BK pad" Style="{StaticResource Text.Label}" VerticalAlignment="Center" />
+                        <ProgressBar Grid.Column="1"
+                                     Style="{StaticResource MaterialDesignLinearProgressBar}"
+                                     Value="{Binding BorderlessWastePercent, FallbackValue=0}"
+                                     Minimum="0" Maximum="100"
+                                     Height="10"
+                                     Margin="8,0"
+                                     VerticalAlignment="Center"
+                                     Foreground="{StaticResource Brush.Danger}" />
+                        <TextBlock Grid.Column="2" Text="{Binding BorderlessWastePercent, TargetNullValue=—, StringFormat={}{0:F1}%}"
+                                   FontSize="11"
+                                   FontWeight="SemiBold"
+                                   HorizontalAlignment="Right"
+                                   VerticalAlignment="Center" />
+                    </Grid>
+
                     <Button Style="{StaticResource Button.Secondary}"
-                            Command="{Binding ReadCounterCommand}"
+                            Command="{Binding RefreshDetectionAndLogCommand}"
                             HorizontalAlignment="Left"
                             Margin="0,14,0,0">
                         <StackPanel Orientation="Horizontal">
-                            <materialDesign:PackIcon Kind="Water" Width="16" Height="16" VerticalAlignment="Center" />
-                            <TextBlock Text="Read counter" Margin="8,0,0,0" VerticalAlignment="Center" />
+                            <materialDesign:PackIcon Kind="Refresh" Width="16" Height="16" VerticalAlignment="Center" />
+                            <TextBlock Text="Detect model &amp; read counters" Margin="8,0,0,0" VerticalAlignment="Center" />
                         </StackPanel>
                     </Button>
                 </StackPanel>
             </Border>
 
-            <!-- RESET ELIGIBILITY -->
+            <!-- RESET PANEL -->
             <Border Grid.Column="1" Style="{StaticResource Card.Section}">
                 <StackPanel>
-                    <TextBlock Text="Reset eligibility" Style="{StaticResource Card.HeaderLabel}" />
-                    <TextBlock Text="A reset is only eligible when the model is registered, a vendor-authorised method is verified, the printer is reachable, and the waste ink system has been serviced."
-                               Style="{StaticResource Text.Hint}"
-                               TextWrapping="Wrap"
-                               Margin="0,6,0,14" />
+                    <TextBlock Text="Reset waste ink counter (EPSON EEPROM)" Style="{StaticResource Card.HeaderLabel}" />
+
+                    <Border Background="{StaticResource Brush.DangerSoft}"
+                            BorderBrush="#FECACA"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            Padding="12,10"
+                            Margin="0,10,0,12">
+                        <StackPanel>
+                            <TextBlock Text="This writes directly to the printer's EEPROM."
+                                       FontSize="12.5"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource Brush.Danger}"
+                                       TextWrapping="Wrap" />
+                            <TextBlock Text="Counters are only zeroed after the physical pads are replaced/serviced. The printer may need a power cycle afterwards."
+                                       FontSize="11.5"
+                                       Foreground="{StaticResource Brush.Danger}"
+                                       TextWrapping="Wrap"
+                                       Margin="0,4,0,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <ToggleButton Style="{StaticResource Switch.Uiverse}" IsChecked="{Binding DryRun}" VerticalAlignment="Center" />
+                        <StackPanel Margin="8,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="Dry run (default)"
+                                       FontSize="12.5"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource Brush.TextPrimary}" />
+                            <TextBlock Text="Builds and logs every EEPROM command without writing anything."
+                                       FontSize="11"
+                                       Style="{StaticResource Text.Hint}" />
+                        </StackPanel>
+                    </StackPanel>
 
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                        <CheckBox IsChecked="{Binding PadInspected}" VerticalAlignment="Top" Margin="0,3,0,0" />
+                        <ToggleButton Style="{StaticResource Switch.Uiverse}" IsChecked="{Binding PadInspected}" VerticalAlignment="Top" Margin="0,3,0,0" />
                         <TextBlock Text="Waste ink pad or collection system inspected and serviced"
                                    FontSize="12.5"
                                    Foreground="{StaticResource Brush.TextPrimary}"
@@ -151,7 +233,7 @@
                     </StackPanel>
 
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                        <CheckBox IsChecked="{Binding OwnerAuthorised}" VerticalAlignment="Top" Margin="0,3,0,0" />
+                        <ToggleButton Style="{StaticResource Switch.Uiverse}" IsChecked="{Binding OwnerAuthorised}" VerticalAlignment="Top" Margin="0,3,0,0" />
                         <TextBlock Text="Equipment owner has authorised the reset"
                                    FontSize="12.5"
                                    Foreground="{StaticResource Brush.TextPrimary}"
@@ -162,7 +244,7 @@
                     </StackPanel>
 
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
-                        <CheckBox IsChecked="{Binding MethodConfirmed}" VerticalAlignment="Top" Margin="0,3,0,0" />
+                        <ToggleButton Style="{StaticResource Switch.Uiverse}" IsChecked="{Binding MethodConfirmed}" VerticalAlignment="Top" Margin="0,3,0,0" />
                         <TextBlock Text="Operator has confirmed the documented procedure for this exact model"
                                    FontSize="12.5"
                                    Foreground="{StaticResource Brush.TextPrimary}"
@@ -172,80 +254,77 @@
                                    MaxWidth="450" />
                     </StackPanel>
 
-                    <Button Style="{StaticResource Button.Primary}"
-                            Command="{Binding EvaluateEligibilityCommand}"
+                    <Button Style="{StaticResource Button.Danger}"
+                            Command="{Binding ResetWasteInkCommand}"
+                            IsEnabled="{Binding CanReset}"
                             HorizontalAlignment="Left"
-                            Margin="0,0,0,14">
+                            Margin="0,0,0,10"
+                            Height="42"
+                            Padding="20,0">
                         <StackPanel Orientation="Horizontal">
-                            <materialDesign:PackIcon Kind="CheckCircle" Width="16" Height="16" VerticalAlignment="Center" />
-                            <TextBlock Text="Check reset eligibility" Margin="8,0,0,0" VerticalAlignment="Center" />
+                            <materialDesign:PackIcon Kind="Water" Width="17" Height="17" VerticalAlignment="Center" />
+                            <TextBlock Text="Reset waste ink counter" Margin="10,0,0,0" VerticalAlignment="Center" FontWeight="SemiBold" />
                         </StackPanel>
                     </Button>
 
-                    <Border Padding="12" CornerRadius="6">
-                        <Border.Style>
-                            <Style TargetType="Border">
-                                <Setter Property="Background" Value="{StaticResource Brush.HeaderBackground}" />
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding IsEligible}" Value="True">
-                                        <Setter Property="Background" Value="{StaticResource Brush.SuccessSoft}" />
-                                    </DataTrigger>
-                                    <DataTrigger Binding="{Binding HasEvaluated}" Value="True">
-                                        <Setter Property="Background" Value="{StaticResource Brush.WarningSoft}" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </Border.Style>
-                        <StackPanel>
-                            <TextBlock Text="{Binding EligibilitySummary}"
-                                       FontSize="12.5"
-                                       FontWeight="SemiBold"
-                                       TextWrapping="Wrap" />
-                            <TextBlock Text="{Binding EligibilityCode}"
-                                       Style="{StaticResource Text.Mono}"
-                                       FontSize="11"
-                                       Foreground="{StaticResource Brush.TextSecondary}"
-                                       Margin="0,4,0,0" />
-                        </StackPanel>
-                    </Border>
+                    <TextBlock Text="{Binding ResetSummary}"
+                               FontSize="12.5"
+                               FontWeight="SemiBold"
+                               TextWrapping="Wrap"
+                               Visibility="{Binding ResetSummary, Converter={StaticResource StringToVis}}" />
 
-                    <ItemsControl ItemsSource="{Binding EligibilityReasons}" Margin="0,10,0,0">
+                    <ItemsControl ItemsSource="{Binding ResetLog}" Margin="0,8,0,0"
+                                  Visibility="{Binding ResetLog.Count, Converter={StaticResource CountToVis}}">
+                        <ItemsControl.Template>
+                            <ControlTemplate>
+                                <Border Background="#120A0A" CornerRadius="8" Padding="10" MaxHeight="150">
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                        <ItemsPresenter />
+                                    </ScrollViewer>
+                                </Border>
+                            </ControlTemplate>
+                        </ItemsControl.Template>
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <Grid Margin="0,3">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="14" />
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Text="•" Foreground="{StaticResource Brush.Warning}" />
-                                    <TextBlock Grid.Column="1" Text="{Binding}" FontSize="12.5" TextWrapping="Wrap" />
-                                </Grid>
+                                <TextBlock Text="{Binding}"
+                                           FontFamily="Cascadia Mono, Consolas"
+                                           FontSize="10.5"
+                                           Foreground="#FEE2E2"
+                                           TextWrapping="Wrap"
+                                           Margin="0,1" />
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
+                    <TextBlock Text="Log appears here while the reset runs (or after it finishes)."
+                               FontSize="10.5"
+                               Style="{StaticResource Text.Hint}"
+                               Margin="0,6,0,0"
+                               Visibility="{Binding ResetLog.Count, Converter={StaticResource CountToVisInverse}}" />
                 </StackPanel>
             </Border>
         </Grid>
 
         <!-- SAFETY NOTICE -->
         <Border Grid.Row="3"
-                Margin="0,14,0,0"
+                Margin="0,12,0,0"
                 Padding="14"
                 CornerRadius="8"
-                VerticalAlignment="Top">
-            <Border.Style>
-                <Style TargetType="Border">
-                    <Setter Property="Background" Value="{StaticResource Brush.WarningSoft}" />
-                </Style>
-            </Border.Style>
-            <StackPanel>
-                <TextBlock Text="No reset is performed by this build."
-                           FontSize="12.5"
-                           FontWeight="SemiBold" />
-                <TextBlock Text="EPSON RESETTER does not contain a reset executor, service utility, activation key or undocumented printer command. This page reports eligibility only. Unsupported models stay disabled."
-                           Style="{StaticResource Text.Hint}"
-                           TextWrapping="Wrap"
-                           Margin="0,4,0,0" />
+                VerticalAlignment="Bottom"
+                Background="{StaticResource Brush.InfoSoft}"
+                BorderBrush="#FECACA"
+                BorderThickness="1">
+            <StackPanel Orientation="Horizontal">
+                <materialDesign:PackIcon Kind="ShieldCheckOutline" Width="18" Height="18" VerticalAlignment="Center" Foreground="{StaticResource Brush.Info}" />
+                <StackPanel Margin="10,0,0,0">
+                    <TextBlock Text="Dry run is the default."
+                               FontSize="12.5"
+                               FontWeight="SemiBold"
+                               Foreground="{StaticResource Brush.Info}" />
+                    <TextBlock Text="The app only writes EEPROM addresses on the printer — and only after every pad-servicing and authorisation box is ticked. Address writes are logged to Activity History."
+                               Style="{StaticResource Text.Hint}"
+                               TextWrapping="Wrap"
+                               Margin="0,4,0,0" />
+                </StackPanel>
             </StackPanel>
         </Border>
     </Grid>

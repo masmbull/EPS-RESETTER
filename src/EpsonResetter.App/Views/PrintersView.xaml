@@ -109,9 +109,7 @@
                           ToolTip="Filter by connection type" />
 
                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
-                    <CheckBox x:Name="OnlyEpsonSwitch"
-                              IsChecked="{Binding OnlyEpson}"
-                              VerticalAlignment="Center" />
+                    <ToggleButton x:Name="OnlyEpsonSwitch" Style="{StaticResource Switch.Uiverse}" IsChecked="{Binding OnlyEpson}" VerticalAlignment="Center" />
                     <TextBlock Text="Epson only"
                                FontSize="12.5"
                                Foreground="{StaticResource Brush.TextPrimary}"
