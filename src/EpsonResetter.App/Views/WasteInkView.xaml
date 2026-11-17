@@ -252,7 +252,7 @@
                             </StackPanel>
 
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                                <ToggleButton Style="{StaticResource Switch.Uiverse}" IsChecked="{Binding PadInspected}" VerticalAlignment="Top" Margin="0,3,0,0" />
+                                <ToggleButton Style="{StaticResource Switch.Uiverse}" IsChecked="{Binding PadInspected}" VerticalAlignment="Center" />
                                 <TextBlock Text="Waste ink pad or collection system inspected and serviced"
                                            FontSize="12.5"
                                            Foreground="{StaticResource Brush.TextPrimary}"
@@ -263,7 +263,7 @@
                             </StackPanel>
 
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                                <ToggleButton Style="{StaticResource Switch.Uiverse}" IsChecked="{Binding OwnerAuthorised}" VerticalAlignment="Top" Margin="0,3,0,0" />
+                                <ToggleButton Style="{StaticResource Switch.Uiverse}" IsChecked="{Binding OwnerAuthorised}" VerticalAlignment="Center" />
                                 <TextBlock Text="Equipment owner has authorised the reset"
                                            FontSize="12.5"
                                            Foreground="{StaticResource Brush.TextPrimary}"
@@ -274,7 +274,7 @@
                             </StackPanel>
 
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
-                                <ToggleButton Style="{StaticResource Switch.Uiverse}" IsChecked="{Binding MethodConfirmed}" VerticalAlignment="Top" Margin="0,3,0,0" />
+                                <ToggleButton Style="{StaticResource Switch.Uiverse}" IsChecked="{Binding MethodConfirmed}" VerticalAlignment="Center" />
                                 <TextBlock Text="Operator has confirmed the documented procedure for this exact model"
                                            FontSize="12.5"
                                            Foreground="{StaticResource Brush.TextPrimary}"
