@@ -74,6 +74,20 @@ public static class SqliteDatabase
             is_active INTEGER NOT NULL DEFAULT 1,
             created_at_utc TEXT NOT NULL
         );
+
+        CREATE TABLE IF NOT EXISTS probe_info (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            printer_id TEXT NOT NULL UNIQUE,
+            printer_name TEXT NOT NULL,
+            address TEXT,
+            web_admin_reachable INTEGER,
+            web_admin_url TEXT,
+            serial_number TEXT,
+            sys_description TEXT,
+            snmp_status TEXT,
+            error TEXT,
+            updated_at_utc TEXT NOT NULL
+        );
         """;
 
     public static SqliteConnection OpenConnection()

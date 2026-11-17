@@ -139,9 +139,14 @@
                               HorizontalAlignment="Left"
                               VerticalContentAlignment="Center" />
 
-                    <CheckBox Content="Account is active"
-                              IsChecked="{Binding EditorIsActive}"
-                              Margin="0,16,0,0" />
+                    <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                        <CheckBox IsChecked="{Binding EditorIsActive}" VerticalAlignment="Center" />
+                        <TextBlock Text="Account is active"
+                                   FontSize="12.5"
+                                   Foreground="{StaticResource Brush.TextPrimary}"
+                                   VerticalAlignment="Center"
+                                   Margin="8,0,0,0" />
+                    </StackPanel>
 
                     <TextBlock Text="Password" Style="{StaticResource Text.Label}" Margin="0,16,0,6" />
                     <PasswordBox x:Name="PasswordBox"

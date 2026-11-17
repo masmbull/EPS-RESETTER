@@ -46,6 +46,11 @@ public sealed class PrinterDevice
 
     public DateTime DetectedAtUtc { get; init; }
 
+    // Transient probe results (persisted separately in the probe_info table, not here).
+    public string? ProbeWebAdmin { get; set; }
+
+    public string? ProbeSerial { get; set; }
+
     public string ConnectionDisplay => ConnectionType switch
     {
         PrinterConnectionType.Usb => "USB",

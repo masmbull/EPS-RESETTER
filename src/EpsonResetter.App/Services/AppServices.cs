@@ -35,6 +35,9 @@ public sealed class AppServices
         Registry = ModelCompatibilityRegistry.CreateDefault();
         CounterReader = new RegistryBackedWasteInkCounterReader();
         Eligibility = new ResetEligibilityService(Registry);
+
+        ProbeStore = new SqliteProbeStore();
+        Probes = new SnmpPrinterProbe(WebAdmin);
     }
 
     public AppSettings Settings { get; }
@@ -66,6 +69,10 @@ public sealed class AppServices
     public IWasteInkCounterReader CounterReader { get; }
 
     public ResetEligibilityService Eligibility { get; }
+
+    public IProbeStore ProbeStore { get; }
+
+    public IPrinterProbe Probes { get; set; }
 
     public void SetAuthenticated(bool value)
     {

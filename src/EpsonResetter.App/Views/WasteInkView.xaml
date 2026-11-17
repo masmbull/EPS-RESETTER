@@ -139,15 +139,38 @@
                                TextWrapping="Wrap"
                                Margin="0,6,0,14" />
 
-                    <CheckBox Content="Waste ink pad or collection system inspected and serviced"
-                              IsChecked="{Binding PadInspected}"
-                              Margin="0,0,0,10" />
-                    <CheckBox Content="Equipment owner has authorised the reset"
-                              IsChecked="{Binding OwnerAuthorised}"
-                              Margin="0,0,0,10" />
-                    <CheckBox Content="Operator has confirmed the documented procedure for this exact model"
-                              IsChecked="{Binding MethodConfirmed}"
-                              Margin="0,0,0,14" />
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <CheckBox IsChecked="{Binding PadInspected}" VerticalAlignment="Top" Margin="0,3,0,0" />
+                        <TextBlock Text="Waste ink pad or collection system inspected and serviced"
+                                   FontSize="12.5"
+                                   Foreground="{StaticResource Brush.TextPrimary}"
+                                   TextWrapping="Wrap"
+                                   VerticalAlignment="Center"
+                                   Margin="8,0,0,0"
+                                   MaxWidth="450" />
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <CheckBox IsChecked="{Binding OwnerAuthorised}" VerticalAlignment="Top" Margin="0,3,0,0" />
+                        <TextBlock Text="Equipment owner has authorised the reset"
+                                   FontSize="12.5"
+                                   Foreground="{StaticResource Brush.TextPrimary}"
+                                   TextWrapping="Wrap"
+                                   VerticalAlignment="Center"
+                                   Margin="8,0,0,0"
+                                   MaxWidth="450" />
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                        <CheckBox IsChecked="{Binding MethodConfirmed}" VerticalAlignment="Top" Margin="0,3,0,0" />
+                        <TextBlock Text="Operator has confirmed the documented procedure for this exact model"
+                                   FontSize="12.5"
+                                   Foreground="{StaticResource Brush.TextPrimary}"
+                                   TextWrapping="Wrap"
+                                   VerticalAlignment="Center"
+                                   Margin="8,0,0,0"
+                                   MaxWidth="450" />
+                    </StackPanel>
 
                     <Button Style="{StaticResource Button.Primary}"
                             Command="{Binding EvaluateEligibilityCommand}"

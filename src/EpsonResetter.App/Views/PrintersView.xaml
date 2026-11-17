@@ -30,17 +30,25 @@
                            Style="{StaticResource Section.Subtitle}" />
             </StackPanel>
 
-            <Button Grid.Column="2"
-                    Style="{StaticResource Button.Primary}"
-                    Command="{Binding RefreshCommand}"
-                    HorizontalAlignment="Right"
-                    VerticalAlignment="Center"
-                    Margin="0,0,0,0">
-                <StackPanel Orientation="Horizontal">
-                    <materialDesign:PackIcon Kind="Refresh" Width="16" Height="16" VerticalAlignment="Center" />
-                    <TextBlock Text="Rescan" Margin="8,0,0,0" VerticalAlignment="Center" />
-                </StackPanel>
-            </Button>
+            <StackPanel Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Orientation="Horizontal">
+                <Button Style="{StaticResource Button.Secondary}"
+                        Command="{Binding RefreshCommand}"
+                        Margin="0,0,8,0">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="Refresh" Width="15" Height="15" VerticalAlignment="Center" />
+                        <TextBlock Text="Rescan" Margin="8,0,0,0" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+                <Button Style="{StaticResource Button.Primary}"
+                        Command="{Binding DetectAllCommand}"
+                        IsEnabled="{Binding !IsBusy}"
+                        ToolTip="Probe every network printer: checks for a Web Admin page and reads SNMP identity (serial number, model)">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="Radar" Width="15" Height="15" VerticalAlignment="Center" />
+                        <TextBlock Text="Full scan" Margin="8,0,0,0" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
         </Grid>
 
         <!-- FILTER BAR -->
@@ -93,11 +101,16 @@
                           VerticalAlignment="Center"
                           ToolTip="Filter by connection type" />
 
-                <CheckBox Grid.Column="2"
-                          Content="Epson only"
-                          IsChecked="{Binding OnlyEpson}"
-                          Margin="12,0,0,0"
-                          VerticalAlignment="Center" />
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
+                    <CheckBox x:Name="OnlyEpsonSwitch"
+                              IsChecked="{Binding OnlyEpson}"
+                              VerticalAlignment="Center" />
+                    <TextBlock Text="Epson only"
+                               FontSize="12.5"
+                               Foreground="{StaticResource Brush.TextPrimary}"
+                               VerticalAlignment="Center"
+                               Margin="6,0,0,0" />
+                </StackPanel>
 
                 <Button Grid.Column="3"
                         Style="{StaticResource Button.Ghost}"
@@ -131,11 +144,45 @@
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn Header="Printer" Width="185" DisplayMemberBinding="{Binding Name}" />
-                        <GridViewColumn Header="Model" Width="120" DisplayMemberBinding="{Binding ModelName}" />
-                        <GridViewColumn Header="Manufacturer" Width="95" DisplayMemberBinding="{Binding Manufacturer}" />
-                        <GridViewColumn Header="Connection" Width="125" DisplayMemberBinding="{Binding ConnectionDisplay}" />
-                        <GridViewColumn Header="Driver" Width="165" DisplayMemberBinding="{Binding DriverName}" />
+                        <GridViewColumn Header="Printer" Width="180" DisplayMemberBinding="{Binding Name}" />
+                        <GridViewColumn Header="Model" Width="118" DisplayMemberBinding="{Binding ModelName}" />
+                        <GridViewColumn Header="Connection" Width="120" DisplayMemberBinding="{Binding ConnectionDisplay}" />
+                        <GridViewColumn Header="Web Admin" Width="100">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource Status.Chip}" Padding="8,3">
+                                        <TextBlock Text="{Binding ProbeWebAdmin, TargetNullValue=Not scanned}"
+                                                   FontSize="10.5"
+                                                   FontWeight="SemiBold">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Foreground" Value="{StaticResource Brush.TextMuted}" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding ProbeWebAdmin}" Value="Detected">
+                                                            <Setter Property="Foreground" Value="{StaticResource Brush.Accent}" />
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding ProbeWebAdmin}" Value="Not detected">
+                                                            <Setter Property="Foreground" Value="{StaticResource Brush.Danger}" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </Border>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="Serial Number" Width="140">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding ProbeSerial, TargetNullValue=—}"
+                                               FontFamily="Cascadia Mono, Consolas"
+                                               FontSize="11.5"
+                                               TextTrimming="CharacterEllipsis"
+                                               VerticalAlignment="Center" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
                         <GridViewColumn Header="Default" Width="64">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>

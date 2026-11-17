@@ -10,6 +10,7 @@ public sealed partial class PrintersViewModel : ViewModelBase, INavigationPage
 {
     private readonly Action<PrinterDevice> _showPrinter;
     private readonly AppState _state;
+    private System.Collections.Concurrent.ConcurrentDictionary<string, PrinterProbeResult> _probeById = new(StringComparer.OrdinalIgnoreCase);
 
     public PrintersViewModel(AppServices services, AppState state, Action<PrinterDevice> showPrinter)
     {
@@ -76,8 +77,54 @@ public sealed partial class PrintersViewModel : ViewModelBase, INavigationPage
 
     public Task ActivateAsync(object? parameter = null, CancellationToken cancellationToken = default)
     {
+        return LoadProbeResultsAsync();
+    }
+
+    private async Task LoadProbeResultsAsync()
+    {
+        try
+        {
+            var stored = await _services.ProbeStore.ListAsync().ConfigureAwait(true);
+            _probeById = new System.Collections.Concurrent.ConcurrentDictionary<string, PrinterProbeResult>(
+                stored
+                    .Where(result => !string.IsNullOrWhiteSpace(result.PrinterId))
+                    .ToDictionary(result => result.PrinterId, StringComparer.OrdinalIgnoreCase));
+        }
+        catch (Exception exception)
+        {
+            Serilog.Log.Warning(exception, "Stored probe results could not be loaded.");
+        }
+
         ApplyFilter();
-        return Task.CompletedTask;
+    }
+
+    private void ApplyProbe(PrinterDevice printer)
+    {
+        if (!_probeById.TryGetValue(printer.Id, out var probe))
+        {
+            printer.ProbeWebAdmin = null;
+            printer.ProbeSerial = null;
+            return;
+        }
+
+        printer.ProbeWebAdmin = probe.WebAdminAvailable switch
+        {
+            true => "Detected",
+            false => "Not detected",
+            _ => "Not probed"
+        };
+
+        printer.ProbeSerial = string.IsNullOrWhiteSpace(probe.SerialNumber)
+            ? "—"
+            : probe.SerialNumber.Trim();
+    }
+
+    private void RefreshProbeProps()
+    {
+        foreach (var printer in _state.Printers)
+        {
+            ApplyProbe(printer);
+        }
     }
 
     private void ApplyFilter()
@@ -108,6 +155,8 @@ public sealed partial class PrintersViewModel : ViewModelBase, INavigationPage
 
         var filtered = query.ToList();
 
+        RefreshProbeProps();
+
         FilteredPrinters.Clear();
         foreach (var printer in filtered)
         {
@@ -125,6 +174,107 @@ public sealed partial class PrintersViewModel : ViewModelBase, INavigationPage
         if (selectedId is not null && SelectedPrinter?.Id != selectedId)
         {
             SelectedPrinter = FilteredPrinters.FirstOrDefault(printer => printer.Id == selectedId);
+        }
+    }
+
+    [RelayCommand]
+    private async Task DetectAll()
+    {
+        var printers = _state.Printers.ToList();
+        if (printers.Count == 0)
+        {
+            _state.StatusMessage = "No printers to scan. Use Rescan first.";
+            return;
+        }
+
+        IsBusy = true;
+
+        try
+        {
+            var done = 0;
+            var webAdminFound = 0;
+            var serialFound = 0;
+            using var gate = new SemaphoreSlim(3);
+
+            var tasks = printers.Select(async printer =>
+            {
+                await gate.WaitAsync().ConfigureAwait(false);
+
+                PrinterProbeResult probe;
+                try
+                {
+                    probe = await _services.Probes.ProbeAsync(printer).ConfigureAwait(false);
+                    try
+                    {
+                        await _services.ProbeStore.UpsertAsync(probe).ConfigureAwait(false);
+                    }
+                    catch (Exception exception)
+                    {
+                        Serilog.Log.Warning(exception, "Probe result for {Printer} could not be saved.", printer.Name);
+                    }
+                }
+                catch (Exception exception)
+                {
+                    probe = new PrinterProbeResult
+                    {
+                        PrinterId = printer.Id,
+                        PrinterName = printer.Name,
+                        Address = printer.IpAddress,
+                        Error = exception.Message,
+                        UpdatedUtc = DateTime.UtcNow
+                    };
+                }
+                finally
+                {
+                    gate.Release();
+                }
+
+                Interlocked.Increment(ref done);
+                if (probe.WebAdminAvailable == true)
+                {
+                    Interlocked.Increment(ref webAdminFound);
+                }
+
+                if (!string.IsNullOrWhiteSpace(probe.SerialNumber))
+                {
+                    Interlocked.Increment(ref serialFound);
+                }
+
+                _probeById[printer.Id] = probe;
+
+                _state.StatusMessage = $"Full scan: {done} of {printers.Count} ({printer.Name})...";
+            }).ToList();
+
+            await Task.WhenAll(tasks).ConfigureAwait(true);
+
+            ApplyFilter();
+
+            var summary = $"Full scan complete: {printers.Count} printer(s) — {webAdminFound} Web Admin page(s) found, {serialFound} serial number(s) read.";
+            _state.StatusMessage = summary;
+
+            try
+            {
+                await _services.Activity.AddAsync(new ActivityRecord
+                {
+                    PrinterName = "(all printers)",
+                    Action = "Probe.DetectAll",
+                    Result = ActivityResult.Success,
+                    Details = summary
+                }).ConfigureAwait(true);
+            }
+            catch (Exception exception)
+            {
+                Serilog.Log.Warning(exception, "Full scan activity could not be recorded.");
+            }
+        }
+        catch (Exception exception)
+        {
+            Serilog.Log.Error(exception, "Full scan failed.");
+            SetError("Full scan failed: " + exception.Message);
+        }
+        finally
+        {
+            IsBusy = false;
         }
     }
 

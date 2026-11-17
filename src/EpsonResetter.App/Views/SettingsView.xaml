@@ -91,12 +91,22 @@
 
                     <TextBlock Text="Defaults" Style="{StaticResource Card.HeaderLabel}" Margin="0,0,0,8" />
 
-                    <CheckBox Content="Show only Epson printers by default"
-                              IsChecked="{Binding ShowOnlyEpson}"
-                              Margin="0,0,0,8" />
-                    <CheckBox Content="Ask before opening a printer Web Admin page"
-                              IsChecked="{Binding ConfirmBeforeOpening}"
-                              Margin="0,0,0,14" />
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <CheckBox IsChecked="{Binding ShowOnlyEpson}" VerticalAlignment="Center" />
+                        <TextBlock Text="Show only Epson printers by default"
+                                   FontSize="12.5"
+                                   Foreground="{StaticResource Brush.TextPrimary}"
+                                   VerticalAlignment="Center"
+                                   Margin="8,0,0,0" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                        <CheckBox IsChecked="{Binding ConfirmBeforeOpening}" VerticalAlignment="Center" />
+                        <TextBlock Text="Ask before opening a printer Web Admin page"
+                                   FontSize="12.5"
+                                   Foreground="{StaticResource Brush.TextPrimary}"
+                                   VerticalAlignment="Center"
+                                   Margin="8,0,0,0" />
+                    </StackPanel>
 
                     <TextBlock Text="Printer administrator credentials are never stored. URLs containing credentials are rejected."
                                Style="{StaticResource Text.Hint}"
