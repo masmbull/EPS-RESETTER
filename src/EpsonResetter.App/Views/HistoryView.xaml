@@ -67,13 +67,13 @@
 
                 <Grid Grid.Column="0" VerticalAlignment="Center">
                     <TextBox x:Name="SearchBox"
+                             Style="{StaticResource Search.Pill}"
                              Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
                              ToolTip="Search printer, action, model or details"
-                             VerticalContentAlignment="Center"
-                             Padding="44,0,36,0" />
+                             VerticalContentAlignment="Center" />
                     <materialDesign:PackIcon Kind="Magnify"
                                              Width="16" Height="16"
-                                             Foreground="{StaticResource Brush.TextSecondary}"
+                                             Foreground="{StaticResource Brush.Accent}"
                                              HorizontalAlignment="Left"
                                              VerticalAlignment="Center"
                                              Margin="14,0,0,0"
@@ -112,7 +112,15 @@
                                         IsReadOnly="True" />
                     <DataGridTextColumn Header="Printer"
                                         Binding="{Binding PrinterName}"
-                                        Width="170" />
+                                        Width="170">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="FontWeight" Value="SemiBold" />
+                                <Setter Property="Foreground" Value="{StaticResource Brush.TextPrimary}" />
+                                <Setter Property="VerticalAlignment" Value="Center" />
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
                     <DataGridTextColumn Header="Model"
                                         Binding="{Binding ModelName}"
                                         Width="100" />
@@ -121,9 +129,13 @@
                                         Width="170" />
                     <DataGridTextColumn Header="Result"
                                         Binding="{Binding Result}"
-                                        Width="95">
+                                        Width="110">
                         <DataGridTextColumn.ElementStyle>
                             <Style TargetType="TextBlock">
+                                <Setter Property="FontWeight" Value="SemiBold" />
+                                <Setter Property="Foreground" Value="{StaticResource Brush.TextMuted}" />
+                                <Setter Property="HorizontalAlignment" Value="Center" />
+                                <Setter Property="VerticalAlignment" Value="Center" />
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding Result}" Value="Success">
                                         <Setter Property="Foreground" Value="{StaticResource Brush.Success}" />

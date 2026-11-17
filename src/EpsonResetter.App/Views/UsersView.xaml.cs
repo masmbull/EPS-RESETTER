@@ -47,4 +47,27 @@ public partial class UsersView : UserControl
             _vm.EditorPassword = box.Password;
         }
     }
+
+    private void RevealToggle_OnChanged(object sender, RoutedEventArgs e)
+    {
+        if (sender is not System.Windows.Controls.Primitives.ToggleButton toggle || _vm is null)
+        {
+            return;
+        }
+
+        if (toggle.IsChecked == true)
+        {
+            RevealBox.Text = _vm.EditorPassword;
+            RevealBox.Visibility = Visibility.Visible;
+            PasswordBox.Visibility = Visibility.Collapsed;
+            RevealBox.Focus();
+            RevealBox.CaretIndex = RevealBox.Text.Length;
+        }
+        else
+        {
+            PasswordBox.Visibility = Visibility.Visible;
+            RevealBox.Visibility = Visibility.Collapsed;
+            PasswordBox.Focus();
+        }
+    }
 }

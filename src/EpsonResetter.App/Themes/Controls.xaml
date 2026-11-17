@@ -100,7 +100,12 @@
         <Setter Property="Width" Value="19" />
         <Setter Property="Height" Value="19" />
         <Setter Property="Stretch" Value="Uniform" />
-        <Setter Property="Fill" Value="{StaticResource Brush.Accent}" />
+        <Setter Property="Fill" Value="Transparent" />
+        <Setter Property="Stroke" Value="{StaticResource Brush.Accent}" />
+        <Setter Property="StrokeThickness" Value="1.7" />
+        <Setter Property="StrokeStartLineCap" Value="Round" />
+        <Setter Property="StrokeEndLineCap" Value="Round" />
+        <Setter Property="StrokeLineJoin" Value="Round" />
     </Style>
 
     <Style x:Key="Section.Title" TargetType="TextBlock" BasedOn="{StaticResource Text.PageTitle}">
@@ -121,10 +126,10 @@
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="Effect">
             <Setter.Value>
-                <DropShadowEffect BlurRadius="22"
-                                  ShadowDepth="2"
+                <DropShadowEffect BlurRadius="14"
+                                  ShadowDepth="1"
                                   Direction="270"
-                                  Opacity="0.18"
+                                  Opacity="0.16"
                                   Color="#4A0E0E" />
             </Setter.Value>
         </Setter>
@@ -246,6 +251,82 @@
         <Setter Property="Padding" Value="10,0" />
         <Setter Property="FontSize" Value="11.5" />
     </Style>
+    <!-- Contract: button that reveals an adjacent password field (Users page) -->
+    <Style x:Key="Reveal.Toggle" TargetType="ToggleButton">
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="Chip"
+                            Background="Transparent"
+                            CornerRadius="7"
+                            Padding="6">
+                        <materialDesign:PackIcon x:Name="EyeIcon"
+                                                 Kind="EyeOutline"
+                                                 Width="17"
+                                                 Height="17"
+                                                 Foreground="{StaticResource Brush.TextMuted}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="EyeIcon" Property="Kind" Value="EyeOffOutline" />
+                            <Setter TargetName="EyeIcon" Property="Foreground" Value="{StaticResource Brush.Accent}" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Chip" Property="Background" Value="#FEE2E2" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Search pill: soft gray rounded field with icon inset, used on Printers and History -->
+    <Style x:Key="Search.Pill" TargetType="TextBox">
+        <Setter Property="FontSize" Value="12.5" />
+        <Setter Property="Background" Value="#F4EEEE" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="42,0,36,0" />
+        <Setter Property="MinHeight" Value="40" />
+        <Setter Property="Foreground" Value="{StaticResource Brush.TextPrimary}" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border x:Name="Root"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="20"
+                            SnapsToDevicePixels="True">
+                        <ScrollViewer x:Name="PART_ContentHost"
+                                      VerticalAlignment="Center"
+                                      Margin="{TemplateBinding Padding}"
+                                      Focusable="False" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Root" Property="Background" Value="#FFFFFF" />
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource Brush.Accent}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Root" Property="Opacity" Value="0.6" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Ink level bar: used by Waste Ink page and probe results -->
+    <Style x:Key="Ink.Bar" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource Brush.AccentSoft}" />
+        <Setter Property="CornerRadius" Value="999" />
+        <Setter Property="Height" Value="10" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+    </Style>
+
     <!-- Inputs: material outlined fields -->
     <Style TargetType="TextBox" BasedOn="{StaticResource MaterialDesignOutlinedTextBox}">
         <Setter Property="FontSize" Value="12.5" />
@@ -278,8 +359,8 @@
                             Width="62"
                             Height="35"
                             CornerRadius="30"
-                            Background="#FFFFFF"
-                            BorderBrush="#CCCCCC"
+                            Background="#E5E5E5"
+                            BorderBrush="#C9C9C9"
                             BorderThickness="1"
                             SnapsToDevicePixels="True">
                         <Border x:Name="Knob"

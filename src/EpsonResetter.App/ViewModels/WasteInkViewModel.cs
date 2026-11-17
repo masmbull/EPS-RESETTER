@@ -109,6 +109,12 @@ public sealed partial class WasteInkViewModel : ViewModelBase, INavigationPage
     [ObservableProperty]
     private ObservableCollection<string> _resetLog = new();
 
+    [ObservableProperty]
+    private ObservableCollection<EpsonUsbPrinterItem> _usbPrinters = new();
+
+    [ObservableProperty]
+    private string _usbStatus = string.Empty;
+
     public bool CanReset => IsResetSupported
         && PadInspected
         && OwnerAuthorised
@@ -240,6 +246,82 @@ public sealed partial class WasteInkViewModel : ViewModelBase, INavigationPage
         EligibilitySummary = "Not evaluated yet.";
         CounterText = "Not read";
         CounterMessage = "Read the counter only through a verified, permitted method.";
+    }
+
+    [RelayCommand]
+    private void ScanUsb()
+    {
+        UsbPrinters.Clear();
+        var found = _services.UsbDetector.DetectUsbPrinters();
+
+        foreach (var printer in found)
+        {
+            UsbPrinters.Add(new EpsonUsbPrinterItem
+            {
+                Name = printer.Name,
+                Vid = printer.VendorId,
+                Pid = printer.ProductId,
+                InterfaceNumber = printer.InterfaceNumber,
+                DriverName = printer.DriverName,
+                Service = printer.Service,
+                MethodSummary = BuildMethodSummary(printer),
+                IsWinUsb = printer.HasWinUsb,
+                IsUsbPrint = printer.HasUsbPrint
+            });
+        }
+
+        UsbStatus = found.Count == 0
+            ? "No Epson USB devices detected."
+            : $"Found {found.Count} Epson USB interface(s).";
+
+        if (found.Count == 0 && Printer is not null)
+        {
+            UsbStatus = "No Epson USB devices detected — resetting requires a network connection or USB with Zadig.";
+        }
+    }
+
+    [RelayCommand]
+    private void TestUsb(EpsonUsbPrinterItem? printer)
+    {
+        if (printer is null)
+        {
+            return;
+        }
+
+        if (!printer.IsWinUsb)
+        {
+            UsbStatus = $"'{printer.Name}' is bound to '{printer.DriverName}' — use Zadig to bind it to WinUSB first (Cara 1), or the USBPRINT route (Cara 2).";
+            return;
+        }
+
+        printer.Status = "Testing…";
+        UsbStatus = $"Probing {printer.Name}…";
+
+        var result = _services.D4Probe.Probe(printer.Vid, printer.Pid, printer.InterfaceNumber);
+
+        printer.Status = result.Success ? "EPSON-CTRL OK ✓" : "D4 blocked";
+        printer.StatusDetail = result.HexDump is null ? result.Message : $"{result.Message} · raw: {result.HexDump}";
+        UsbStatus = result.Message;
+    }
+
+    private static string BuildMethodSummary(Infrastructure.Epson.EpsonUsbPrinter p)
+    {
+        var parts = new List<string>();
+        parts.Add("SNMP — supported (network path, always preferred)");
+        if (p.HasWinUsb)
+        {
+            parts.Add($"USB D4 Cara 1 — ready (interface {p.InterfaceNumber}, driver {p.DriverName})");
+        }
+        else if (p.HasUsbPrint)
+        {
+            parts.Add($"USB D4 Cara 1 — needs Zadig (driver {p.DriverName}); Cara 2 — USBPRINT native not implemented in this build");
+        }
+        else
+        {
+            parts.Add($"USB D4 — driver '{p.DriverName}' not supported by Cara 1 or Cara 2 in this build");
+        }
+
+        return string.Join("\n", parts);
     }
 
     [RelayCommand]

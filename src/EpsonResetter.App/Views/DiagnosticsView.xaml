@@ -44,11 +44,12 @@
             </Button>
         </Grid>
 
-        <!-- RESULT SUMMARY CARD -->
+        <!-- RESULT SUMMARY CARD (only when a printer is selected) -->
         <Border Grid.Row="1"
                 Style="{StaticResource Card}"
                 Margin="0,0,0,16"
-                Padding="16">
+                Padding="16"
+                Visibility="{Binding HasPrinter, Converter={StaticResource BoolToVis}}">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
@@ -79,33 +80,71 @@
             </Grid>
         </Border>
 
-        <!-- EMPTY STATE (before running) -->
-        <Border Grid.Row="2"
-                Style="{StaticResource Empty.State}"
-                Visibility="{Binding HasReport, Converter={StaticResource InverseBoolToVis}}">
-            <StackPanel>
-                <TextBlock Text="No diagnostic results yet"
-                           Style="{StaticResource Empty.StateTitle}" />
-                <TextBlock Text="Run a diagnostic pass to check the print spooler, driver, port, ICMP connectivity, TCP 9100 and Web Admin availability."
-                           Style="{StaticResource Empty.StateHint}"
-                           TextWrapping="Wrap"
-                           Margin="0,0,0,16" />
-                <Button Style="{StaticResource Button.Primary}"
-                        Command="{Binding RunCommand}"
-                        HorizontalAlignment="Center">
-                    <StackPanel Orientation="Horizontal">
-                        <materialDesign:PackIcon Kind="Stethoscope" Width="16" Height="16" VerticalAlignment="Center" />
-                        <TextBlock Text="Run diagnostics" Margin="8,0,0,0" VerticalAlignment="Center" />
-                    </StackPanel>
-                </Button>
-            </StackPanel>
-        </Border>
+        <!-- CONTENT: exactly one of the three states below is visible per printer state -->
+        <Grid Grid.Row="2">
+            <!-- No printer selected -->
+            <Border>
+                <Border.Style>
+                    <Style TargetType="Border" BasedOn="{StaticResource Empty.State}">
+                        <Setter Property="Visibility" Value="Visible" />
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding HasPrinter}" Value="False">
+                                <Setter Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding HasPrinter}" Value="True">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <StackPanel>
+                    <TextBlock Text="No printer selected"
+                               Style="{StaticResource Empty.StateTitle}" />
+                    <TextBlock Text="Choose a printer in the printer list, then return to diagnostics."
+                               Style="{StaticResource Empty.StateHint}"
+                               TextWrapping="Wrap"
+                               TextAlignment="Center"
+                               Margin="0,0,0,0" />
+                </StackPanel>
+            </Border>
 
-        <!-- RESULTS -->
-        <ScrollViewer Grid.Row="2"
-                      VerticalScrollBarVisibility="Auto"
-                      Margin="0,0,0,0"
-                      Visibility="{Binding HasReport, Converter={StaticResource BoolToVis}}">
+            <!-- Printer selected, not run yet (visible ONLY when a printer is selected AND no report yet) -->
+            <Border>
+                <Border.Style>
+                    <Style TargetType="Border" BasedOn="{StaticResource Empty.State}">
+                        <Setter Property="Visibility" Value="Visible" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding HasPrinter}" Value="False">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding HasReport}" Value="True">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <StackPanel>
+                    <TextBlock Text="No diagnostic results yet"
+                               Style="{StaticResource Empty.StateTitle}" />
+                    <TextBlock Text="Run a diagnostic pass to check the print spooler, driver, port, ICMP connectivity, TCP 9100 and Web Admin availability."
+                               Style="{StaticResource Empty.StateHint}"
+                               TextWrapping="Wrap"
+                               Margin="0,0,0,16" />
+                    <Button Style="{StaticResource Button.Primary}"
+                            Command="{Binding RunCommand}"
+                            HorizontalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="Stethoscope" Width="16" Height="16" VerticalAlignment="Center" />
+                            <TextBlock Text="Run diagnostics" Margin="8,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Border>
+
+            <!-- RESULTS -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                          Visibility="{Binding HasReport, Converter={StaticResource BoolToVis}}">
             <ItemsControl ItemsSource="{Binding Report.Checks}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
@@ -164,6 +203,7 @@
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
         </ScrollViewer>
+        </Grid>
 
         <!-- ERROR -->
         <TextBlock Grid.Row="3"
@@ -173,35 +213,5 @@
                    TextWrapping="Wrap"
                    Margin="0,8,0,0"
                    Visibility="{Binding ErrorMessage, Converter={StaticResource StringToVis}}" />
-
-        <!-- NO PRINTER STATE -->
-        <Border Grid.Row="1"
-                Grid.RowSpan="3"
-                Width="520"
-                HorizontalAlignment="Center"
-                VerticalAlignment="Center"
-                Padding="28"
-                Visibility="{Binding HasPrinter, Converter={StaticResource InverseBoolToVis}}">
-            <Border.Style>
-                <Style TargetType="Border" BasedOn="{StaticResource Card}">
-                    <Setter Property="Visibility" Value="Collapsed" />
-                    <Style.Triggers>
-                        <DataTrigger Binding="{Binding HasPrinter}" Value="False">
-                            <Setter Property="Visibility" Value="Visible" />
-                        </DataTrigger>
-                    </Style.Triggers>
-                </Style>
-            </Border.Style>
-            <StackPanel>
-                <TextBlock Text="No printer selected"
-                           FontSize="15"
-                           FontWeight="SemiBold"
-                           HorizontalAlignment="Center" />
-                <TextBlock Text="Choose a printer in the printer list, then return to diagnostics."
-                           Style="{StaticResource Text.Hint}"
-                           TextAlignment="Center"
-                           Margin="0,8,0,0" />
-            </StackPanel>
-        </Border>
     </Grid>
 </UserControl>

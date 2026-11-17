@@ -57,16 +57,6 @@
                 <TextBlock Text="What Windows reports about the local printers and what EPSON RESETTER has recorded."
                            Style="{StaticResource Section.Subtitle}" />
             </StackPanel>
-
-            <Grid Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center">
-                <Button Style="{StaticResource Button.Secondary}"
-                        Command="{Binding RefreshCommand}">
-                    <StackPanel Orientation="Horizontal">
-                        <materialDesign:PackIcon Kind="Refresh" Width="15" Height="15" VerticalAlignment="Center" />
-                        <TextBlock Text="Rescan printers" Margin="8,0,0,0" VerticalAlignment="Center" />
-                    </StackPanel>
-                </Button>
-            </Grid>
         </Grid>
 
         <!-- STAT CARDS -->

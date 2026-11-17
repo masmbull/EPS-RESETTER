@@ -74,10 +74,10 @@
 
                 <Grid Grid.Column="0" VerticalAlignment="Center">
                     <TextBox x:Name="SearchBox"
+                             Style="{StaticResource Search.Pill}"
                              Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
                              ToolTip="Search printer name, model, driver or IP address"
-                             VerticalContentAlignment="Center"
-                             Padding="44,0,36,0" />
+                             VerticalContentAlignment="Center" />
                     <materialDesign:PackIcon Kind="Magnify"
                                              Width="16" Height="16"
                                              Foreground="{StaticResource Brush.TextSecondary}"

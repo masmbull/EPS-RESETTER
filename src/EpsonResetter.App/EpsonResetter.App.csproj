@@ -7,6 +7,7 @@
     <RootNamespace>EpsonResetter.App</RootNamespace>
     <AssemblyName>EpsonResetter</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\mito.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>

@@ -40,6 +40,8 @@ public sealed class AppServices
         ProbeStore = new SqliteProbeStore();
         Probes = new SnmpPrinterProbe(WebAdmin);
         WasteInkResetter = new EpsonWasteInkResetter();
+        UsbDetector = new EpsonUsbDetector();
+        D4Probe = new EpsonD4Probe();
     }
 
     public AppSettings Settings { get; }
@@ -77,6 +79,10 @@ public sealed class AppServices
     public IPrinterProbe Probes { get; set; }
 
     public IEpsonWasteInkResetter WasteInkResetter { get; set; }
+
+    public EpsonUsbDetector UsbDetector { get; }
+
+    public EpsonD4Probe D4Probe { get; }
 
     public void SetAuthenticated(bool value)
     {
