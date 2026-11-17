@@ -5,7 +5,8 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d"
              xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
-             d:DesignHeight="720" d:DesignWidth="1040">
+             d:DesignHeight="720" d:DesignWidth="1040"
+             PreviewKeyDown="OnViewKeyDown">
     <Grid Margin="26,22,26,26">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -107,20 +108,20 @@
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="Timestamp"
                                         Binding="{Binding TimestampDisplay}"
-                                        Width="150"
+                                        Width="140"
                                         IsReadOnly="True" />
                     <DataGridTextColumn Header="Printer"
                                         Binding="{Binding PrinterName}"
-                                        Width="200" />
+                                        Width="170" />
                     <DataGridTextColumn Header="Model"
                                         Binding="{Binding ModelName}"
-                                        Width="110" />
+                                        Width="100" />
                     <DataGridTextColumn Header="Action"
                                         Binding="{Binding Action}"
-                                        Width="190" />
+                                        Width="170" />
                     <DataGridTextColumn Header="Result"
                                         Binding="{Binding Result}"
-                                        Width="100">
+                                        Width="95">
                         <DataGridTextColumn.ElementStyle>
                             <Style TargetType="TextBlock">
                                 <Style.Triggers>
@@ -145,7 +146,7 @@
                                         Width="*" />
                     <DataGridTextColumn Header="Error"
                                         Binding="{Binding Error}"
-                                        Width="200" />
+                                        Width="175" />
                 </DataGrid.Columns>
             </DataGrid>
 

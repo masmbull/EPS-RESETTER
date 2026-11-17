@@ -5,7 +5,8 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d"
              xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
-             d:DesignHeight="720" d:DesignWidth="1040">
+             d:DesignHeight="720" d:DesignWidth="1040"
+             PreviewKeyDown="OnViewKeyDown">
     <Grid Margin="26,22,26,26">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />

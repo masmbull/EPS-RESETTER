@@ -8,6 +8,15 @@ public partial class PrintersView : UserControl
 {
     public PrintersView() => InitializeComponent();
 
+    private void OnViewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.F)
+        {
+            SearchBox.Focus();
+            e.Handled = true;
+        }
+    }
+
     private void OnPrinterDoubleClick(object sender, MouseButtonEventArgs e)
     {
         if (DataContext is not PrintersViewModel viewModel || viewModel.SelectedPrinter is null)

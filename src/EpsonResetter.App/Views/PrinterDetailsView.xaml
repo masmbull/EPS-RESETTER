@@ -411,7 +411,8 @@
                                                          Height="10"
                                                          Margin="8,0"
                                                          Foreground="{Binding Color}"
-                                                         VerticalAlignment="Center" />
+                                                         VerticalAlignment="Center"
+                                                         ToolTip="{Binding PercentText}" />
                                             <TextBlock Grid.Column="2"
                                                        Text="{Binding PercentText}"
                                                        FontSize="11"

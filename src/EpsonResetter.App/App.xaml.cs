@@ -160,6 +160,33 @@ public partial class App : Application
                 DetectedAtUtc = DateTime.UtcNow
             };
 
+            // Prove the bundled MITO logo actually decodes through the same pack URI the views use.
+            foreach (var logo in new[] { "Assets/mito-group-red.png", "Assets/mito-group-white.png" })
+            {
+                try
+                {
+                    var logoUri = new Uri("pack://application:,,,/" + logo);
+                    var image = new System.Windows.Media.Imaging.BitmapImage();
+                    image.BeginInit();
+                    image.UriSource = logoUri;
+                    image.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;
+                    image.EndInit();
+
+                    if (image.PixelWidth <= 0 || image.PixelHeight <= 0)
+                    {
+                        failures.Add($"Bundled logo {logo} decoded to zero pixels.");
+                    }
+                    else
+                    {
+                        WriteToConsole($"Logo pack URI OK: {logoUri} ({image.PixelWidth}x{image.PixelHeight})");
+                    }
+                }
+                catch (Exception exception)
+                {
+                    failures.Add($"Bundled logo {logo} failed to decode: {exception}");
+                }
+            }
+
             shell.State.Printers = new ObservableCollection<PrinterDevice>(new[] { sample });
             shell.State.SelectedPrinter = sample;
 
