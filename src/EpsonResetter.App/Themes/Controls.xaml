@@ -24,6 +24,7 @@
     <Thickness x:Key="Space.Section">0,0,0,20</Thickness>
 
     <!-- Layout -->
+    <GridLength x:Key="Layout.InfoLabelWidth">140</GridLength>
 
     <!-- Typography -->
     <Style x:Key="Text.PageTitle" TargetType="TextBlock">
@@ -182,12 +183,11 @@
     </Style>
 
     <Style x:Key="Info.Label" TargetType="TextBlock" BasedOn="{StaticResource Text.Label}">
-        <Setter Property="Width" Value="140" />
+        <Setter Property="Width" Value="{StaticResource Layout.InfoLabelWidth}" />
     </Style>
 
-    <!-- Buttons -->
+    <!-- Buttons with gradient backgrounds -->
     <Style x:Key="Button.Primary" TargetType="Button">
-        <Setter Property="Background" Value="{StaticResource Brush.Accent}" />
         <Setter Property="Foreground" Value="White" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="FontSize" Value="12" />
@@ -198,7 +198,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Border x:Name="bd"
-                            Background="{TemplateBinding Background}"
+                            Background="{StaticResource Brush.Gradient.Button}"
                             CornerRadius="{StaticResource Corner.SM}"
                             Padding="{TemplateBinding Padding}"
                             SnapsToDevicePixels="True">
@@ -385,7 +385,7 @@
                                               Background="Transparent"
                                               BorderBrush="{TemplateBinding BorderBrush}"
                                               BorderThickness="{TemplateBinding BorderThickness}"
-                                                            IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                              IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
                                               ClickMode="Press"
                                               Focusable="False">
                                     <Path Width="10"
@@ -488,7 +488,7 @@
         <Setter Property="RowStyle" Value="{StaticResource DataGrid.Row}" />
     </Style>
 
-    <!-- Printer list: header and item styles precede the list style -->
+    <!-- Printer list -->
     <Style x:Key="List.DevicesHeader" TargetType="GridViewColumnHeader">
         <Setter Property="Background" Value="{StaticResource Brush.HeaderBackground}" />
         <Setter Property="Foreground" Value="{StaticResource Brush.TextSecondary}" />

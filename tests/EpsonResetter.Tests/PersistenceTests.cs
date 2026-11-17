@@ -5,6 +5,7 @@ using EpsonResetter.Infrastructure.Printing;
 
 namespace EpsonResetter.Tests;
 
+[Collection("SqlitePath")]
 public sealed class PersistenceTests : IDisposable
 {
     private readonly string _directory;

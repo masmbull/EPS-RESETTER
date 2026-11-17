@@ -63,12 +63,30 @@ public partial class App : Application
         try
         {
             var services = new AppServices(LoadSettings());
+            MigrateLegacyAdminCredentials(services);
             _shell = new ShellViewModel(services, new MessageBoxDialogService());
 
             MainWindow = new MainWindow { DataContext = _shell };
-            MainWindow.Show();
 
-            _ = _shell.InitializeAsync();
+            // Show login first unless already authenticated
+            if (!services.Settings.IsAuthenticated)
+            {
+                var loginVm = new LoginViewModel(services, new MessageBoxDialogService());
+                loginVm.OnLoginSucceeded += () =>
+                {
+                    MainWindow.Show();
+                    _ = _shell.InitializeAsync();
+                };
+                MainWindow.Content = new LoginView { DataContext = loginVm };
+                MainWindow.Title = "EPSON RESETTER v1.0.0 — Admin Login";
+                MainWindow.Show();
+            }
+            else
+            {
+                MainWindow.Title = $"EPSON RESETTER v1.0.0";
+                MainWindow.Show();
+                _ = _shell.InitializeAsync();
+            }
         }
         catch (Exception exception)
         {
@@ -83,6 +101,30 @@ public partial class App : Application
             }
 
             Shutdown(-1);
+        }
+    }
+
+    /// <summary>
+    /// Seeds the local users table from the legacy settings-backed admin account on first run,
+    /// then scrubs the plaintext password from settings so it is never stored in clear text.
+    /// </summary>
+    private static void MigrateLegacyAdminCredentials(AppServices services)
+    {
+        try
+        {
+            var settings = services.Settings;
+            services.Users.EnsureSeededAsync(settings.AdminUsername, settings.AdminPassword)
+                .GetAwaiter().GetResult();
+
+            if (!string.IsNullOrEmpty(settings.AdminPassword))
+            {
+                settings.AdminPassword = string.Empty;
+                _ = services.SettingsStore.SaveAsync(settings);
+            }
+        }
+        catch (Exception exception)
+        {
+            Serilog.Log.Warning(exception, "User account seeding failed; defaults remain in place.");
         }
     }
 
@@ -134,6 +176,7 @@ public partial class App : Application
                     await shell.NavigateToAsync(typeof(WasteInkViewModel));
                     await shell.NavigateToAsync(typeof(HistoryViewModel));
                     await shell.NavigateToAsync(typeof(SettingsViewModel));
+                    await shell.NavigateToAsync(typeof(UsersViewModel));
 
                     window.UpdateLayout();
 

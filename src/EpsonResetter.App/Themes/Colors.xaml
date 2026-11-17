@@ -1,39 +1,74 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!-- Brand -->
-    <SolidColorBrush x:Key="Brush.Accent" Color="#0B6BCB" />
-    <SolidColorBrush x:Key="Brush.AccentHover" Color="#08519C" />
-    <SolidColorBrush x:Key="Brush.AccentSoft" Color="#E8F1FB" />
+    <!-- =========================
+         GRADIENT THEME: RED & WHITE
+         ========================= -->
+
+    <!-- Primary brand gradient: deep red to crimson -->
+    <LinearGradientBrush x:Key="Brush.Gradient.Primary" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#7F1D1D" />
+        <GradientStop Offset="0.5" Color="#B91C1C" />
+        <GradientStop Offset="1" Color="#991B1B" />
+    </LinearGradientBrush>
+
+    <!-- Secondary gradient: white to light red -->
+    <LinearGradientBrush x:Key="Brush.Gradient.Secondary" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#FFFFFF" />
+        <GradientStop Offset="1" Color="#FECACA" />
+    </LinearGradientBrush>
+
+    <!-- Sidebar gradient: dark red to black -->
+    <LinearGradientBrush x:Key="Brush.Gradient.Sidebar" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#450A0A" />
+        <GradientStop Offset="1" Color="#180707" />
+    </LinearGradientBrush>
+
+    <!-- Header gradient: red to transparent white -->
+    <LinearGradientBrush x:Key="Brush.Gradient.Header" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Offset="0" Color="#7F1D1D" />
+        <GradientStop Offset="1" Color="#FCA5A5" />
+    </LinearGradientBrush>
+
+    <!-- Button gradient: red to dark red -->
+    <LinearGradientBrush x:Key="Brush.Gradient.Button" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#DC2626" />
+        <GradientStop Offset="1" Color="#B91C1C" />
+    </LinearGradientBrush>
+
+    <!-- Solid brand colors (fallbacks / accents) -->
+    <SolidColorBrush x:Key="Brush.Accent" Color="#DC2626" />
+    <SolidColorBrush x:Key="Brush.AccentHover" Color="#B91C1C" />
+    <SolidColorBrush x:Key="Brush.AccentSoft" Color="#FEF2F2" />
 
     <!-- Surface -->
-    <SolidColorBrush x:Key="Brush.Sidebar" Color="#162431" />
-    <SolidColorBrush x:Key="Brush.SidebarHover" Color="#203447" />
-    <SolidColorBrush x:Key="Brush.SidebarActive" Color="#2A455E" />
-    <SolidColorBrush x:Key="Brush.SidebarText" Color="#B8C6D4" />
-    <SolidColorBrush x:Key="Brush.SidebarMuted" Color="#7A8FA3" />
-    <SolidColorBrush x:Key="Brush.SidebarAccent" Color="#0B6BCB" />
+    <SolidColorBrush x:Key="Brush.Sidebar" Color="#450A0A" />
+    <SolidColorBrush x:Key="Brush.SidebarHover" Color="#7F1D1D" />
+    <SolidColorBrush x:Key="Brush.SidebarActive" Color="#991B1B" />
+    <SolidColorBrush x:Key="Brush.SidebarText" Color="#FCA5A5" />
+    <SolidColorBrush x:Key="Brush.SidebarMuted" Color="#F87171" />
+    <SolidColorBrush x:Key="Brush.SidebarAccent" Color="#DC2626" />
 
-    <SolidColorBrush x:Key="Brush.PageBackground" Color="#F4F6FA" />
+    <SolidColorBrush x:Key="Brush.PageBackground" Color="#FFFFFF" />
     <SolidColorBrush x:Key="Brush.Card" Color="#FFFFFF" />
-    <SolidColorBrush x:Key="Brush.Border" Color="#D5DDE5" />
-    <SolidColorBrush x:Key="Brush.RowAlternate" Color="#FAFBFD" />
-    <SolidColorBrush x:Key="Brush.HeaderBackground" Color="#F7F9FC" />
+    <SolidColorBrush x:Key="Brush.Border" Color="#FCA5A5" />
+    <SolidColorBrush x:Key="Brush.RowAlternate" Color="#FFF1F2" />
+    <SolidColorBrush x:Key="Brush.HeaderBackground" Color="#FEF2F2" />
 
     <!-- Text -->
-    <SolidColorBrush x:Key="Brush.TextPrimary" Color="#16212E" />
-    <SolidColorBrush x:Key="Brush.TextSecondary" Color="#5B6B7C" />
-    <SolidColorBrush x:Key="Brush.TextMuted" Color="#8593A3" />
+    <SolidColorBrush x:Key="Brush.TextPrimary" Color="#7F1D1D" />
+    <SolidColorBrush x:Key="Brush.TextSecondary" Color="#B91C1C" />
+    <SolidColorBrush x:Key="Brush.TextMuted" Color="#FCA5A5" />
     <SolidColorBrush x:Key="Brush.OnDark" Color="#FFFFFF" />
 
     <!-- Semantic -->
     <SolidColorBrush x:Key="Brush.Success" Color="#15803D" />
-    <SolidColorBrush x:Key="Brush.SuccessSoft" Color="#E7F6EC" />
+    <SolidColorBrush x:Key="Brush.SuccessSoft" Color="#F0FDF4" />
     <SolidColorBrush x:Key="Brush.Warning" Color="#B45309" />
-    <SolidColorBrush x:Key="Brush.WarningSoft" Color="#FDF3E3" />
+    <SolidColorBrush x:Key="Brush.WarningSoft" Color="#FFFBEB" />
     <SolidColorBrush x:Key="Brush.Danger" Color="#B91C1C" />
-    <SolidColorBrush x:Key="Brush.DangerSoft" Color="#FCE9E9" />
-    <SolidColorBrush x:Key="Brush.Info" Color="#0B6BCB" />
-    <SolidColorBrush x:Key="Brush.InfoSoft" Color="#EEF4FB" />
+    <SolidColorBrush x:Key="Brush.DangerSoft" Color="#FEF2F2" />
+    <SolidColorBrush x:Key="Brush.Info" Color="#DC2626" />
+    <SolidColorBrush x:Key="Brush.InfoSoft" Color="#FFF1F2" />
 
 </ResourceDictionary>

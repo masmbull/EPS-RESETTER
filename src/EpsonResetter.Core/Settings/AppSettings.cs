@@ -21,6 +21,14 @@ public sealed class AppSettings
 
     public bool ConfirmBeforeOpeningAdmin { get; set; } = true;
 
+    // Legacy/seed-only: on first run the users table is seeded from these values and
+    // AdminPassword is scrubbed. Authentication then uses the users table only.
+    public string AdminUsername { get; set; } = "admin";
+
+    public string AdminPassword { get; set; } = "admin123";
+
+    public bool IsAuthenticated { get; set; } = false;
+
     public IReadOnlyList<string> Validate()
     {
         var errors = new List<string>();

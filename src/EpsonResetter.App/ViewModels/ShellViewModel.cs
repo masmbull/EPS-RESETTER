@@ -31,6 +31,7 @@ public sealed partial class ShellViewModel : ViewModelBase, IDisposable
         var wasteInk = new WasteInkViewModel(services, State);
         var history = new HistoryViewModel(services, State, dialogs);
         var settings = new SettingsViewModel(services, State);
+        var users = new UsersViewModel(services, dialogs);
 
         _pages = new Dictionary<Type, INavigationPage>
         {
@@ -41,7 +42,8 @@ public sealed partial class ShellViewModel : ViewModelBase, IDisposable
             [typeof(MaintenanceViewModel)] = maintenance,
             [typeof(WasteInkViewModel)] = wasteInk,
             [typeof(HistoryViewModel)] = history,
-            [typeof(SettingsViewModel)] = settings
+            [typeof(SettingsViewModel)] = settings,
+            [typeof(UsersViewModel)] = users
         };
 
         Navigation = new ObservableCollection<NavigationItem>
@@ -52,7 +54,8 @@ public sealed partial class ShellViewModel : ViewModelBase, IDisposable
             new("Maintenance", typeof(MaintenanceViewModel), "Icon.Tools"),
             new("Waste Ink Counter", typeof(WasteInkViewModel), "Icon.Droplet"),
             new("Activity History", typeof(HistoryViewModel), "Icon.History"),
-            new("Settings", typeof(SettingsViewModel), "Icon.Settings")
+            new("Settings", typeof(SettingsViewModel), "Icon.Settings"),
+            new("Users", typeof(UsersViewModel), "Icon.Users")
         };
 
         CurrentPage = dashboard;

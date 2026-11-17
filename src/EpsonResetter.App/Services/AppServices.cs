@@ -21,6 +21,7 @@ public sealed class AppServices
         SettingsStore = new SqliteSettingsStore();
         Activity = new SqliteActivityStore();
         PrinterCache = new SqlitePrinterCacheStore();
+        Users = new SqliteUserStore();
 
         Printers = new SpoolerPrinterProvider();
         SystemStatus = new WindowsSystemStatus();
@@ -44,6 +45,8 @@ public sealed class AppServices
 
     public IPrinterCacheStore PrinterCache { get; }
 
+    public IUserStore Users { get; }
+
     public IPrinterProvider Printers { get; }
 
     public ISystemStatus SystemStatus { get; }
@@ -63,4 +66,10 @@ public sealed class AppServices
     public IWasteInkCounterReader CounterReader { get; }
 
     public ResetEligibilityService Eligibility { get; }
+
+    public void SetAuthenticated(bool value)
+    {
+        Settings.IsAuthenticated = value;
+        _ = SettingsStore.SaveAsync(Settings);
+    }
 }
