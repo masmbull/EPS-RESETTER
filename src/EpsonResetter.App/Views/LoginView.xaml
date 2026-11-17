@@ -395,7 +395,7 @@
                 <!-- Logo -->
                 <StackPanel Grid.Row="0" HorizontalAlignment="Center">
                     <Image x:Name="LogoImage"
-                           Source="Assets/mito-group-red.png"
+                           Source="pack://application:,,,/Assets/mito-group-red.png"
                            Height="108"
                            Stretch="Uniform"
                            HorizontalAlignment="Center"

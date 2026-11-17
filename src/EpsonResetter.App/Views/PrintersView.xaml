@@ -31,6 +31,12 @@
             </StackPanel>
 
             <StackPanel Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Orientation="Horizontal">
+                <Button Style="{StaticResource Button.Ghost}"
+                        Command="{Binding ExportReportCommand}"
+                        Margin="0,0,8,0"
+                        ToolTip="Export discovered printers and probe results as JSON">
+                    <materialDesign:PackIcon Kind="Download" Width="17" Height="17" />
+                </Button>
                 <Button Style="{StaticResource Button.Secondary}"
                         Command="{Binding RefreshCommand}"
                         Margin="0,0,8,0">

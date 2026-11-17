@@ -86,9 +86,30 @@ public static class SqliteDatabase
             sys_description TEXT,
             snmp_status TEXT,
             error TEXT,
-            updated_at_utc TEXT NOT NULL
+            updated_at_utc TEXT NOT NULL,
+            mac_address TEXT,
+            total_pages INTEGER,
+            uptime_seconds INTEGER,
+            device_status INTEGER,
+            printer_status INTEGER,
+            error_flags TEXT,
+            supplies_json TEXT,
+            stats_capture_utc TEXT
         );
         """;
+
+    // Added after the initial release; existing databases get the new columns on first open.
+    private static readonly string[] ProbeInfoColumnMigrations =
+    {
+        "ALTER TABLE probe_info ADD COLUMN mac_address TEXT;",
+        "ALTER TABLE probe_info ADD COLUMN total_pages INTEGER;",
+        "ALTER TABLE probe_info ADD COLUMN uptime_seconds INTEGER;",
+        "ALTER TABLE probe_info ADD COLUMN device_status INTEGER;",
+        "ALTER TABLE probe_info ADD COLUMN printer_status INTEGER;",
+        "ALTER TABLE probe_info ADD COLUMN error_flags TEXT;",
+        "ALTER TABLE probe_info ADD COLUMN supplies_json TEXT;",
+        "ALTER TABLE probe_info ADD COLUMN stats_capture_utc TEXT;"
+    };
 
     public static SqliteConnection OpenConnection()
     {
@@ -113,8 +134,24 @@ public static class SqliteDatabase
 
     private static void EnsureSchema(SqliteConnection connection)
     {
-        using var command = connection.CreateCommand();
-        command.CommandText = Schema;
-        command.ExecuteNonQuery();
+        using (var command = connection.CreateCommand())
+        {
+            command.CommandText = Schema;
+            command.ExecuteNonQuery();
+        }
+
+        foreach (var migration in ProbeInfoColumnMigrations)
+        {
+            try
+            {
+                using var command = connection.CreateCommand();
+                command.CommandText = migration;
+                command.ExecuteNonQuery();
+            }
+            catch (SqliteException exception) when (exception.SqliteErrorCode == 1)
+            {
+                // Column already present (or table pre-dates this build): nothing to do.
+            }
+        }
     }
 }

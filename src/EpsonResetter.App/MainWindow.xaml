@@ -28,7 +28,7 @@
 
                 <!-- Logo -->
                 <StackPanel Grid.Row="0" Margin="0,0,0,14">
-                    <Image Source="Assets/mito-group-white.png"
+                    <Image Source="pack://application:,,,/Assets/mito-group-white.png"
                            Width="158"
                            HorizontalAlignment="Left"
                            Margin="0,2,0,0"

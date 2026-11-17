@@ -31,6 +31,36 @@ public sealed partial class PrinterDetailsViewModel : ViewModelBase, INavigation
     private bool _hasPrinter;
 
     [ObservableProperty]
+    private string _macAddress = "—";
+
+    [ObservableProperty]
+    private string _totalPagesText = "—";
+
+    [ObservableProperty]
+    private string _uptimeText = "—";
+
+    [ObservableProperty]
+    private string _deviceStatusText = "Not probed";
+
+    [ObservableProperty]
+    private string _printerStatusText = "Not probed";
+
+    [ObservableProperty]
+    private bool _hasDetectedErrors;
+
+    [ObservableProperty]
+    private string _detectedErrorsText = string.Empty;
+
+    [ObservableProperty]
+    private string _statsUpdatedText = string.Empty;
+
+    [ObservableProperty]
+    private bool _hasInkLevels;
+
+    [ObservableProperty]
+    private ObservableCollection<InkLevelItem> _inkLevels = new();
+
+    [ObservableProperty]
     private string _manualAddress = string.Empty;
 
     [ObservableProperty]
@@ -56,6 +86,108 @@ public sealed partial class PrinterDetailsViewModel : ViewModelBase, INavigation
 
     [ObservableProperty]
     private string _diagnosticSummary = string.Empty;
+
+    private async Task LoadStoredStatsAsync()
+    {
+        ResetLiveStatus();
+
+        if (Printer is null)
+        {
+            return;
+        }
+
+        try
+        {
+            var stored = await _services.ProbeStore.ListAsync().ConfigureAwait(true);
+            var match = stored.FirstOrDefault(item => string.Equals(item.PrinterId, Printer.Id, StringComparison.OrdinalIgnoreCase));
+            if (match is null)
+            {
+                DeviceStatusText = "Not scanned";
+                return;
+            }
+
+            var stats = match.Stats;
+            if (stats is not null)
+            {
+                DeviceStatusText = PrinterStats.DescribeDeviceStatus(stats.DeviceStatus);
+                PrinterStatusText = PrinterStats.DescribePrinterStatus(stats.PrinterStatus);
+                MacAddress = string.IsNullOrWhiteSpace(stats.MacAddress) ? "—" : stats.MacAddress;
+                TotalPagesText = stats.TotalPages is null ? "—" : stats.TotalPages.Value.ToString("N0", System.Globalization.CultureInfo.InvariantCulture);
+                UptimeText = stats.UptimeSeconds is null ? "—" : TimeSpan.FromSeconds(stats.UptimeSeconds.Value).ToString(@"d\.hh\:mm\:ss", System.Globalization.CultureInfo.InvariantCulture);
+                HasDetectedErrors = !string.IsNullOrWhiteSpace(stats.DetectedErrors);
+                DetectedErrorsText = stats.DetectedErrors ?? string.Empty;
+                StatsUpdatedText = "Updated " + stats.ReadUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss") +
+                    (match.SnmpStatus is null ? string.Empty : " · SNMP " + match.SnmpStatus);
+
+                InkLevels = new ObservableCollection<InkLevelItem>(stats.Supplies.Select(supply => new InkLevelItem
+                {
+                    Name = supply.Name,
+                    Percent = supply.Percent,
+                    PercentText = supply.Percent >= 0 ? supply.Percent + "%" : "Level " + supply.Level,
+                    Color = InkLevelItem.ColorForName(supply.Name)
+                }));
+                HasInkLevels = InkLevels.Count > 0;
+            }
+            else if (!string.IsNullOrWhiteSpace(match.SnmpStatus))
+            {
+                DeviceStatusText = "SNMP " + match.SnmpStatus;
+                StatsUpdatedText = "Updated " + match.UpdatedUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss");
+            }
+        }
+        catch (Exception exception)
+        {
+            Log.Warning(exception, "Stored probe result could not be loaded.");
+        }
+    }
+
+    private void ResetLiveStatus()
+    {
+        MacAddress = "—";
+        TotalPagesText = "—";
+        UptimeText = "—";
+        DeviceStatusText = "Not scanned";
+        PrinterStatusText = "Not scanned";
+        HasDetectedErrors = false;
+        DetectedErrorsText = string.Empty;
+        StatsUpdatedText = string.Empty;
+        HasInkLevels = false;
+        InkLevels = new ObservableCollection<InkLevelItem>();
+    }
+
+    [RelayCommand]
+    private async Task RefreshSnmpStats()
+    {
+        if (Printer is null)
+        {
+            return;
+        }
+
+        IsBusy = true;
+
+        try
+        {
+            var probe = await _services.Probes.ProbeAsync(Printer).ConfigureAwait(true);
+            try
+            {
+                await _services.ProbeStore.UpsertAsync(probe).ConfigureAwait(true);
+            }
+            catch (Exception exception)
+            {
+                Log.Warning(exception, "SNMP probe result could not be saved.");
+            }
+
+            await LoadStoredStatsAsync().ConfigureAwait(true);
+        }
+        catch (Exception exception)
+        {
+            Log.Error(exception, "SNMP refresh failed.");
+            SetError("SNMP refresh failed: " + exception.Message);
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
 
     public string ConditionText => Printer?.Condition switch
     {
@@ -118,6 +250,7 @@ public sealed partial class PrinterDetailsViewModel : ViewModelBase, INavigation
             Printer = null;
             WebAdminMessage = "No printer is selected.";
             WebAdminIsError = true;
+            ResetLiveStatus();
             return Task.CompletedTask;
         }
 
@@ -131,7 +264,7 @@ public sealed partial class PrinterDetailsViewModel : ViewModelBase, INavigation
             RefreshWebAdmin();
         }
 
-        return Task.CompletedTask;
+        return LoadStoredStatsAsync();
     }
 
     private WebAdminResolution ResolveWebAdmin()
@@ -305,5 +438,36 @@ public sealed partial class PrinterDetailsViewModel : ViewModelBase, INavigation
         {
             Log.Warning(exception, "Could not record activity {Action}.", action);
         }
+    }
+}
+public sealed class InkLevelItem
+{
+    public string Name { get; set; } = string.Empty;
+
+    public int Percent { get; set; }
+
+    public string PercentText { get; set; } = string.Empty;
+
+    public System.Windows.Media.SolidColorBrush Color { get; set; } =
+        new(System.Windows.Media.Color.FromRgb(0xDC, 0x26, 0x26));
+
+    public static InkLevelItem Example { get; } = new();
+
+    public static System.Windows.Media.SolidColorBrush ColorForName(string name)
+    {
+        var n = name.ToLowerInvariant();
+        if (n.Contains("black", System.StringComparison.Ordinal))
+            return new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x21, 0x21, 0x21));
+        if (n.Contains("cyan", System.StringComparison.Ordinal))
+            return new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x00, 0xB2, 0xE3));
+        if (n.Contains("magenta", System.StringComparison.Ordinal))
+            return new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0xD6, 0x00, 0x6D));
+        if (n.Contains("yellow", System.StringComparison.Ordinal))
+            return new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0xF5, 0xC2, 0x0A));
+        if (n.Contains("photo", System.StringComparison.Ordinal))
+            return new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0xF9, 0x8A, 0x8A));
+        if (n.Contains("light", System.StringComparison.Ordinal))
+            return new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0xFE, 0xCD, 0xD3));
+        return new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0xDC, 0x26, 0x26));
     }
 }

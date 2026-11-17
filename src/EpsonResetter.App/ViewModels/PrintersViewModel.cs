@@ -178,6 +178,105 @@ public sealed partial class PrintersViewModel : ViewModelBase, INavigationPage
     }
 
     [RelayCommand]
+    private async Task ExportReport()
+    {
+        var dialog = new Microsoft.Win32.SaveFileDialog
+        {
+            FileName = $"epson-resetter-report-{DateTime.Now:yyyyMMdd-HHmmss}.json",
+            Filter = "JSON files (*.json)|*.json|All files (*.*)|*.*",
+            DefaultExt = ".json"
+        };
+
+        if (dialog.ShowDialog() != true)
+        {
+            return;
+        }
+
+        try
+        {
+            var stored = await _services.ProbeStore.ListAsync().ConfigureAwait(true);
+            var probeById = stored.ToDictionary(item => item.PrinterId, StringComparer.OrdinalIgnoreCase);
+
+            var report = new
+            {
+                generatedAtUtc = DateTime.UtcNow,
+                machine = Environment.MachineName,
+                printerCount = _state.Printers.Count,
+                printers = _state.Printers.Select(printer => new
+                {
+                    printer.Id,
+                    printer.Name,
+                    printer.ModelName,
+                    printer.DriverName,
+                    ConnectionType = printer.ConnectionType.ToString(),
+                    printer.PortName,
+                    Condition = printer.Condition.ToString(),
+                    printer.IpAddress,
+                    printer.Manufacturer,
+                    printer.IsEpson,
+                    printer.IsDefault,
+                    Probe = probeById.TryGetValue(printer.Id, out var probe)
+                        ? new
+                        {
+                            probe.WebAdminAvailable,
+                            probe.WebAdminUrl,
+                            probe.SerialNumber,
+                            probe.SnmpStatus,
+                            probe.Address,
+                            Stats = probe.Stats is null
+                                ? null
+                                : new
+                                {
+                                    probe.Stats.DeviceStatus,
+                                    probe.Stats.PrinterStatus,
+                                    probe.Stats.DetectedErrors,
+                                    probe.Stats.UptimeSeconds,
+                                    probe.Stats.MacAddress,
+                                    probe.Stats.TotalPages,
+                                    Supplies = probe.Stats.Supplies.Select(supply => new
+                                    {
+                                        supply.Name,
+                                        supply.Level,
+                                        supply.Max,
+                                        supply.Percent
+                                    })
+                                }
+                        }
+                        : null
+                })
+            };
+
+            var json = System.Text.Json.JsonSerializer.Serialize(report, new System.Text.Json.JsonSerializerOptions
+            {
+                WriteIndented = true
+            });
+
+            await System.IO.File.WriteAllTextAsync(dialog.FileName, json).ConfigureAwait(true);
+            _state.StatusMessage = $"Report exported to {System.IO.Path.GetFileName(dialog.FileName)}";
+
+            try
+            {
+                await _services.Activity.AddAsync(new ActivityRecord
+                {
+                    PrinterName = "(all printers)",
+                    Action = "Report.Export",
+                    Result = ActivityResult.Success,
+                    Details = dialog.FileName
+                }).ConfigureAwait(true);
+            }
+            catch (Exception exception)
+            {
+                Serilog.Log.Warning(exception, "Export activity could not be recorded.");
+            }
+        }
+        catch (Exception exception)
+        {
+            Serilog.Log.Error(exception, "Report export failed.");
+            SetError("Report export failed: " + exception.Message);
+        }
+    }
+
+    [RelayCommand]
     private async Task DetectAll()
     {
         var printers = _state.Printers.ToList();

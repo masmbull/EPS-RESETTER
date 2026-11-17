@@ -24,5 +24,7 @@ public sealed class PrinterProbeResult
 
     public string? Error { get; set; }
 
+    public PrinterStats? Stats { get; set; }
+
     public DateTime UpdatedUtc { get; set; } = DateTime.UtcNow;
 }
