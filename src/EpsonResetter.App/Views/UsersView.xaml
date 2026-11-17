@@ -74,7 +74,7 @@
                                                 Width="*" />
                             <DataGridTextColumn Header="Role"
                                                 Binding="{Binding Role}"
-                                                Width="110" />
+                                                Width="135" />
                             <DataGridTextColumn Header="Created"
                                                 Binding="{Binding CreatedUtc, StringFormat=d}"
                                                 Width="95" />

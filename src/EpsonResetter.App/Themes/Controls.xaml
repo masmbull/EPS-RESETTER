@@ -277,7 +277,11 @@
 
     <Style x:Key="DataGrid.Row" TargetType="DataGridRow">
         <Setter Property="Foreground" Value="{StaticResource Brush.TextPrimary}" />
+        <Setter Property="Background" Value="Transparent" />
         <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{StaticResource Brush.HeaderBackground}" />
+            </Trigger>
             <Trigger Property="IsSelected" Value="True">
                 <Setter Property="Background" Value="{StaticResource Brush.AccentSoft}" />
                 <Setter Property="Foreground" Value="{StaticResource Brush.TextPrimary}" />
@@ -374,7 +378,12 @@
                                     Height="18"
                                     CornerRadius="2"
                                     HorizontalAlignment="Left"
-                                    Background="Transparent" />
+                                    Background="Transparent"
+                                    RenderTransformOrigin="0.5,0.5">
+                                <Border.RenderTransform>
+                                    <ScaleTransform ScaleY="1" />
+                                </Border.RenderTransform>
+                            </Border>
                             <Border x:Name="iconChip"
                                     Grid.Column="1"
                                     Width="24"
@@ -382,7 +391,11 @@
                                     CornerRadius="{StaticResource Corner.SM}"
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
-                                    Background="Transparent">
+                                    Background="Transparent"
+                                    RenderTransformOrigin="0.5,0.5">
+                                <Border.RenderTransform>
+                                    <ScaleTransform ScaleX="1" ScaleY="1" />
+                                </Border.RenderTransform>
                                 <Path x:Name="glyph"
                                       Width="14"
                                       Height="14"
@@ -412,6 +425,36 @@
                             <Setter TargetName="iconChip" Property="Background" Value="{StaticResource Brush.SidebarAccent}" />
                             <Setter TargetName="glyph" Property="Stroke" Value="White" />
                             <Setter Property="Foreground" Value="{StaticResource Brush.OnDark}" />
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="bar"
+                                                         Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                                         From="0" To="1"
+                                                         Duration="0:0:0.3">
+                                            <DoubleAnimation.EasingFunction>
+                                                <BackEase EasingMode="EaseOut" Amplitude="0.7" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="iconChip"
+                                                         Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                                         From="0.55" To="1"
+                                                         Duration="0:0:0.35">
+                                            <DoubleAnimation.EasingFunction>
+                                                <ElasticEase EasingMode="EaseOut" Oscillations="1" Springiness="7" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="iconChip"
+                                                         Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                                         From="0.55" To="1"
+                                                         Duration="0:0:0.35">
+                                            <DoubleAnimation.EasingFunction>
+                                                <ElasticEase EasingMode="EaseOut" Oscillations="1" Springiness="7" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

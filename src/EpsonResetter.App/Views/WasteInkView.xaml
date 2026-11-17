@@ -102,8 +102,8 @@
         <!-- MAIN CONTENT -->
         <Grid Grid.Row="2" Margin="0,14,0,0">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="420" />
-                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="5*" MinWidth="300" />
+                <ColumnDefinition Width="4*" MinWidth="280" />
             </Grid.ColumnDefinitions>
 
             <!-- COUNTER READING -->

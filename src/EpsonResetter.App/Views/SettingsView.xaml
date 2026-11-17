@@ -31,11 +31,12 @@
         </Grid>
 
         <!-- MAIN CONTENT -->
-        <Grid Grid.Row="1" Margin="0,0,0,0">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="620" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0,0,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.25*" MinWidth="320" />
+                    <ColumnDefinition Width="*" MinWidth="260" />
+                </Grid.ColumnDefinitions>
 
             <!-- WEB ADMIN AND NETWORK -->
             <Border Grid.Column="0"
@@ -158,10 +159,10 @@
                     <TextBlock Text="Local storage" Style="{StaticResource Card.HeaderLabel}" Margin="0,0,0,14" />
 
                     <TextBlock Text="Database" Style="{StaticResource Text.Label}" Margin="0,0,0,4" />
-                    <TextBlock Text="{Binding DatabasePathText}" Style="{StaticResource Text.Mono}" Margin="0,0,0,16" />
+                    <TextBlock Text="{Binding DatabasePathText}" Style="{StaticResource Text.Mono}" TextWrapping="Wrap" Margin="0,0,0,16" />
 
                     <TextBlock Text="Logs" Style="{StaticResource Text.Label}" Margin="0,0,0,4" />
-                    <TextBlock Text="{Binding LogPathText}" Style="{StaticResource Text.Mono}" Margin="0,0,0,20" />
+                    <TextBlock Text="{Binding LogPathText}" Style="{StaticResource Text.Mono}" TextWrapping="Wrap" Margin="0,0,0,20" />
 
                     <Border Height="1" Background="{StaticResource Brush.Border}" Margin="0,0,0,16" />
 
@@ -173,7 +174,8 @@
                                TextWrapping="Wrap" />
                 </StackPanel>
             </Border>
-        </Grid>
+            </Grid>
+        </ScrollViewer>
 
         <!-- ERROR -->
         <TextBlock Grid.Row="2"

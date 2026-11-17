@@ -3,9 +3,37 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             mc:Ignorable="d"
              xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             mc:Ignorable="d"
              d:DesignHeight="720" d:DesignWidth="1040">
+    <UserControl.Resources>
+        <Storyboard x:Key="StatCards.Storyboard">
+            <DoubleAnimation Storyboard.TargetName="StatCard1" Storyboard.TargetProperty="Opacity" From="0" To="1" BeginTime="0:0:0.04" Duration="0:0:0.4" />
+            <DoubleAnimation Storyboard.TargetName="StatCard1Slide" Storyboard.TargetProperty="Y" From="16" To="0" BeginTime="0:0:0.04" Duration="0:0:0.5">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseOut" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetName="StatCard2" Storyboard.TargetProperty="Opacity" From="0" To="1" BeginTime="0:0:0.11" Duration="0:0:0.4" />
+            <DoubleAnimation Storyboard.TargetName="StatCard2Slide" Storyboard.TargetProperty="Y" From="16" To="0" BeginTime="0:0:0.11" Duration="0:0:0.5">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseOut" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetName="StatCard3" Storyboard.TargetProperty="Opacity" From="0" To="1" BeginTime="0:0:0.18" Duration="0:0:0.4" />
+            <DoubleAnimation Storyboard.TargetName="StatCard3Slide" Storyboard.TargetProperty="Y" From="16" To="0" BeginTime="0:0:0.18" Duration="0:0:0.5">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseOut" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetName="StatCard4" Storyboard.TargetProperty="Opacity" From="0" To="1" BeginTime="0:0:0.25" Duration="0:0:0.4" />
+            <DoubleAnimation Storyboard.TargetName="StatCard4Slide" Storyboard.TargetProperty="Y" From="16" To="0" BeginTime="0:0:0.25" Duration="0:0:0.5">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseOut" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+        </Storyboard>
+    </UserControl.Resources>
     <Grid Margin="26,22,26,26">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -43,7 +71,15 @@
 
         <!-- STAT CARDS -->
         <UniformGrid Grid.Row="1" Columns="4" Margin="0,0,0,16">
-            <Border Style="{StaticResource Card}" Margin="0,0,8,0">
+            <Border x:Name="StatCard1" Style="{StaticResource Card}" Margin="0,0,8,0" Opacity="0"
+                    MouseEnter="StatCard_OnMouseEnter" MouseLeave="StatCard_OnMouseLeave"
+                    RenderTransformOrigin="0.5,0.5">
+                <Border.RenderTransform>
+                    <TransformGroup>
+                        <TranslateTransform x:Name="StatCard1Slide" Y="16" />
+                        <ScaleTransform ScaleX="1" ScaleY="1" />
+                    </TransformGroup>
+                </Border.RenderTransform>
                 <Grid>
                     <StackPanel>
                         <TextBlock Text="Printers" Style="{StaticResource Card.HeaderLabel}" />
@@ -60,7 +96,15 @@
                 </Grid>
             </Border>
 
-            <Border Style="{StaticResource Card}" Margin="0,0,8,0">
+            <Border x:Name="StatCard2" Style="{StaticResource Card}" Margin="0,0,8,0" Opacity="0"
+                    MouseEnter="StatCard_OnMouseEnter" MouseLeave="StatCard_OnMouseLeave"
+                    RenderTransformOrigin="0.5,0.5">
+                <Border.RenderTransform>
+                    <TransformGroup>
+                        <TranslateTransform x:Name="StatCard2Slide" Y="16" />
+                        <ScaleTransform ScaleX="1" ScaleY="1" />
+                    </TransformGroup>
+                </Border.RenderTransform>
                 <Grid>
                     <StackPanel>
                         <TextBlock Text="Epson" Style="{StaticResource Card.HeaderLabel}" />
@@ -79,7 +123,15 @@
                 </Grid>
             </Border>
 
-            <Border Style="{StaticResource Card}" Margin="0,0,8,0">
+            <Border x:Name="StatCard3" Style="{StaticResource Card}" Margin="0,0,8,0" Opacity="0"
+                    MouseEnter="StatCard_OnMouseEnter" MouseLeave="StatCard_OnMouseLeave"
+                    RenderTransformOrigin="0.5,0.5">
+                <Border.RenderTransform>
+                    <TransformGroup>
+                        <TranslateTransform x:Name="StatCard3Slide" Y="16" />
+                        <ScaleTransform ScaleX="1" ScaleY="1" />
+                    </TransformGroup>
+                </Border.RenderTransform>
                 <Grid>
                     <StackPanel>
                         <TextBlock Text="Network" Style="{StaticResource Card.HeaderLabel}" />
@@ -98,7 +150,15 @@
                 </Grid>
             </Border>
 
-            <Border Style="{StaticResource Card}" Margin="0,0,0,0">
+            <Border x:Name="StatCard4" Style="{StaticResource Card}" Margin="0,0,0,0" Opacity="0"
+                    MouseEnter="StatCard_OnMouseEnter" MouseLeave="StatCard_OnMouseLeave"
+                    RenderTransformOrigin="0.5,0.5">
+                <Border.RenderTransform>
+                    <TransformGroup>
+                        <TranslateTransform x:Name="StatCard4Slide" Y="16" />
+                        <ScaleTransform ScaleX="1" ScaleY="1" />
+                    </TransformGroup>
+                </Border.RenderTransform>
                 <Grid>
                     <StackPanel>
                         <TextBlock Text="Offline or error" Style="{StaticResource Card.HeaderLabel}" />

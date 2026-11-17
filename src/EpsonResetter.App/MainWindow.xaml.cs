@@ -81,26 +81,37 @@ public partial class MainWindow : Window
             return;
         }
 
-        var duration = TimeSpan.FromMilliseconds(220);
+        var slide = new DoubleAnimation
+        {
+            From = 20,
+            To = 0,
+            Duration = TimeSpan.FromMilliseconds(320),
+            EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+        };
 
         var fade = new DoubleAnimation
         {
             From = 0,
             To = 1,
-            Duration = duration,
+            Duration = TimeSpan.FromMilliseconds(260),
             EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut }
         };
 
-        var slide = new DoubleAnimation
+        var shrink = new DoubleAnimation
         {
-            From = 14,
-            To = 0,
-            Duration = duration,
+            From = 0.96,
+            To = 1,
+            Duration = TimeSpan.FromMilliseconds(320),
             EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
         };
 
+        PageScale.CenterX = PageHost.ActualWidth / 2;
+        PageScale.CenterY = PageHost.ActualHeight / 2;
+
         content.BeginAnimation(OpacityProperty, fade);
-        PageTransform.BeginAnimation(TranslateTransform.XProperty, slide);
+        PageTransform.BeginAnimation(TranslateTransform.YProperty, slide);
+        PageScale.BeginAnimation(ScaleTransform.ScaleXProperty, shrink);
+        PageScale.BeginAnimation(ScaleTransform.ScaleYProperty, shrink);
     }
 
     private void OnScanningChanged(bool isScanning)
