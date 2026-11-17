@@ -302,18 +302,6 @@
             </DoubleAnimationUsingKeyFrames>
         </Storyboard>
 
-        <Storyboard x:Key="LogoPulse.Storyboard" RepeatBehavior="Forever">
-            <DoubleAnimation Storyboard.TargetName="LogoGlow"
-                             Storyboard.TargetProperty="Opacity"
-                             From="0.25" To="0.75"
-                             Duration="0:0:1.6"
-                             AutoReverse="True">
-                <DoubleAnimation.EasingFunction>
-                    <SineEase EasingMode="EaseInOut" />
-                </DoubleAnimation.EasingFunction>
-            </DoubleAnimation>
-        </Storyboard>
-
         <Storyboard x:Key="Spinner.Storyboard" RepeatBehavior="Forever">
             <DoubleAnimation Storyboard.TargetName="SpinnerRotation"
                              Storyboard.TargetProperty="Angle"
@@ -406,46 +394,26 @@
 
                 <!-- Logo -->
                 <StackPanel Grid.Row="0" HorizontalAlignment="Center">
-                    <Grid Width="86" Height="86" HorizontalAlignment="Center">
-                        <Ellipse x:Name="LogoGlow"
-                                 Width="86" Height="86"
-                                 Opacity="0.35">
-                            <Ellipse.Fill>
-                                <RadialGradientBrush GradientOrigin="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
-                                    <GradientStop Offset="0" Color="#FCA5A5" />
-                                    <GradientStop Offset="1" Color="#00FCA5A5" />
-                                </RadialGradientBrush>
-                            </Ellipse.Fill>
-                        </Ellipse>
-                        <Border x:Name="LogoBox"
-                                Width="62" Height="62"
-                                CornerRadius="16"
-                                Background="{StaticResource Brush.Gradient.Button}"
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Center"
-                                RenderTransformOrigin="0.5,0.5">
-                            <Border.RenderTransform>
-                                <ScaleTransform x:Name="LogoScale" ScaleX="0.6" ScaleY="0.6" />
-                            </Border.RenderTransform>
-                            <Border.Effect>
-                                <DropShadowEffect BlurRadius="14" ShadowDepth="4" Opacity="0.5" Color="#450A0A" />
-                            </Border.Effect>
-                            <Path Width="30" Height="30"
-                                  Stretch="Uniform"
-                                  Stroke="#FFFFFF"
-                                  StrokeThickness="1.9"
-                                  StrokeLineJoin="Round"
-                                  Fill="Transparent"
-                                  Data="{StaticResource Icon.Printer}" />
-                        </Border>
-                    </Grid>
+                    <Image x:Name="LogoImage"
+                           Source="Assets/mito-group-red.png"
+                           Height="108"
+                           Stretch="Uniform"
+                           HorizontalAlignment="Center"
+                           RenderTransformOrigin="0.5,0.5">
+                        <Image.RenderTransform>
+                            <ScaleTransform x:Name="LogoScale" ScaleX="0.6" ScaleY="0.6" />
+                        </Image.RenderTransform>
+                        <Image.Effect>
+                            <DropShadowEffect BlurRadius="12" ShadowDepth="2" Opacity="0.22" Color="#450A0A" />
+                        </Image.Effect>
+                    </Image>
 
                     <TextBlock Text="EPSON RESETTER"
                                FontSize="20"
                                FontWeight="Bold"
                                Foreground="{StaticResource Brush.TextPrimary}"
                                HorizontalAlignment="Center"
-                               Margin="0,14,0,0" />
+                               Margin="0,12,0,0" />
                     <Border Background="{StaticResource Brush.AccentSoft}"
                             BorderBrush="#FECACA"
                             BorderThickness="1"

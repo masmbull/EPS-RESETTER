@@ -23,11 +23,6 @@ public partial class LoginView : UserControl
             entrance.Begin(this);
         }
 
-        if (Resources["LogoPulse.Storyboard"] is Storyboard pulse)
-        {
-            pulse.Begin(this);
-        }
-
         if (Resources["Spinner.Storyboard"] is Storyboard spinner)
         {
             spinner.Begin(this);

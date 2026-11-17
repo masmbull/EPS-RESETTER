@@ -27,23 +27,17 @@
                 </Grid.RowDefinitions>
 
                 <!-- Logo -->
-                <StackPanel Grid.Row="0" Margin="0,0,0,20">
-                    <StackPanel Orientation="Horizontal">
-                        <Border Width="32" Height="32"
-                                CornerRadius="{StaticResource Corner.SM}"
-                                Background="{StaticResource Brush.SidebarAccent}"
-                                VerticalAlignment="Center">
-                            <Path Width="18" Height="18" Stretch="Uniform"
-                                  Fill="White" Data="{StaticResource Icon.Box}" />
-                        </Border>
-                        <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
-                            <TextBlock Text="EPSON" FontSize="16" FontWeight="Bold" Foreground="White" />
-                            <TextBlock Text="RESETTER"
-                                       FontSize="8"
-                                       Foreground="{StaticResource Brush.SidebarMuted}"
-                                       Margin="0,1,0,0" />
-                        </StackPanel>
-                    </StackPanel>
+                <StackPanel Grid.Row="0" Margin="0,0,0,14">
+                    <Image Source="Assets/mito-group-white.png"
+                           Width="158"
+                           HorizontalAlignment="Left"
+                           Margin="0,2,0,0"
+                           ToolTip="MITO GROUP" />
+                    <TextBlock Text="EPSON RESETTER"
+                               FontSize="9.5"
+                               FontWeight="SemiBold"
+                               Foreground="{StaticResource Brush.SidebarMuted}"
+                               Margin="0,10,0,0" />
                 </StackPanel>
 
                 <!-- Divider -->
