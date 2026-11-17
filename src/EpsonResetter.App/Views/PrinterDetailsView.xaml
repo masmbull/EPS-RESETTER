@@ -332,7 +332,7 @@
                                                 Command="{Binding RunDiagnosticsCommand}"
                                                 Margin="8,0,0,0">
                                             <StackPanel Orientation="Horizontal">
-                                                <materialDesign:PackIcon Kind="Activity" Width="15" Height="15" VerticalAlignment="Center" />
+                                                <materialDesign:PackIcon Kind="Stethoscope" Width="15" Height="15" VerticalAlignment="Center" />
                                                 <TextBlock Text="Run diagnostics" Margin="7,0,0,0" VerticalAlignment="Center" />
                                             </StackPanel>
                                         </Button>

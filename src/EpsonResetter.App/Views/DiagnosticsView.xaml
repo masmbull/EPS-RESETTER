@@ -38,7 +38,7 @@
                     VerticalAlignment="Center"
                     Margin="0,0,0,0">
                 <StackPanel Orientation="Horizontal">
-                    <materialDesign:PackIcon Kind="Activity" Width="16" Height="16" VerticalAlignment="Center" />
+                    <materialDesign:PackIcon Kind="Stethoscope" Width="16" Height="16" VerticalAlignment="Center" />
                     <TextBlock Text="Run diagnostics" Margin="8,0,0,0" VerticalAlignment="Center" />
                 </StackPanel>
             </Button>
@@ -94,7 +94,7 @@
                         Command="{Binding RunCommand}"
                         HorizontalAlignment="Center">
                     <StackPanel Orientation="Horizontal">
-                        <materialDesign:PackIcon Kind="Activity" Width="16" Height="16" VerticalAlignment="Center" />
+                        <materialDesign:PackIcon Kind="Stethoscope" Width="16" Height="16" VerticalAlignment="Center" />
                         <TextBlock Text="Run diagnostics" Margin="8,0,0,0" VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>

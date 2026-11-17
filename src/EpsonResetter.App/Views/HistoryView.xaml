@@ -64,7 +64,7 @@
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
 
-                <Grid Grid.Column="0" Height="40" VerticalAlignment="Center">
+                <Grid Grid.Column="0" VerticalAlignment="Center">
                     <TextBox x:Name="SearchBox"
                              Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
                              ToolTip="Search printer, action, model or details"

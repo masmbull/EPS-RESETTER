@@ -57,7 +57,7 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
 
-                <Grid Grid.Column="0" Height="40" VerticalAlignment="Center">
+                <Grid Grid.Column="0" VerticalAlignment="Center">
                     <TextBox x:Name="SearchBox"
                              Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
                              ToolTip="Search printer name, model, driver or IP address"
@@ -86,10 +86,11 @@
 
                 <ComboBox Grid.Column="1"
                           Margin="12,0,0,0"
-                          Height="40"
+                          MinWidth="150"
                           ItemsSource="{Binding ConnectionOptions}"
                           SelectedItem="{Binding ConnectionFilter}"
                           VerticalContentAlignment="Center"
+                          VerticalAlignment="Center"
                           ToolTip="Filter by connection type" />
 
                 <CheckBox Grid.Column="2"
@@ -130,11 +131,11 @@
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn Header="Printer" Width="220" DisplayMemberBinding="{Binding Name}" />
-                        <GridViewColumn Header="Model" Width="140" DisplayMemberBinding="{Binding ModelName}" />
-                        <GridViewColumn Header="Manufacturer" Width="110" DisplayMemberBinding="{Binding Manufacturer}" />
-                        <GridViewColumn Header="Connection" Width="150" DisplayMemberBinding="{Binding ConnectionDisplay}" />
-                        <GridViewColumn Header="Driver" Width="200" DisplayMemberBinding="{Binding DriverName}" />
+                        <GridViewColumn Header="Printer" Width="185" DisplayMemberBinding="{Binding Name}" />
+                        <GridViewColumn Header="Model" Width="120" DisplayMemberBinding="{Binding ModelName}" />
+                        <GridViewColumn Header="Manufacturer" Width="95" DisplayMemberBinding="{Binding Manufacturer}" />
+                        <GridViewColumn Header="Connection" Width="125" DisplayMemberBinding="{Binding ConnectionDisplay}" />
+                        <GridViewColumn Header="Driver" Width="165" DisplayMemberBinding="{Binding DriverName}" />
                         <GridViewColumn Header="Default" Width="64">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
@@ -145,7 +146,7 @@
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn Header="Actions" Width="140">
+                        <GridViewColumn Header="Actions" Width="125">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <Button Style="{StaticResource Button.Small}"

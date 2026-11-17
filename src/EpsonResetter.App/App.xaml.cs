@@ -320,16 +320,33 @@ public partial class App : Application
         }
     }
 
+    private static int _unhandledCount;
+
+    private static DateTime _unhandledWindowStart = DateTime.MinValue;
+
     private void OnDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
         Serilog.Log.Fatal(e.Exception, "Unhandled UI exception.");
         if (!_headless)
         {
-            MessageBox.Show(
-                "An unexpected error occurred.\n\n" + e.Exception.Message,
-                "EPSON RESETTER",
-                MessageBoxButton.OK,
-                MessageBoxImage.Error);
+            // Throttle error dialogs so a fault that re-triggers on every render
+            // does not produce an endless cascade of boxes.
+            var now = DateTime.UtcNow;
+            if (now - _unhandledWindowStart > TimeSpan.FromSeconds(30))
+            {
+                _unhandledWindowStart = now;
+                _unhandledCount = 0;
+            }
+
+            _unhandledCount++;
+            if (_unhandledCount <= 3)
+            {
+                MessageBox.Show(
+                    "An unexpected error occurred.\n\n" + e.Exception.Message,
+                    "EPSON RESETTER",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
         }
 
         e.Handled = true;
