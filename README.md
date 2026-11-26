@@ -1,4 +1,4 @@
-# EPSON RESETTER
+# EPS-RESETTER
 
 A professional Windows desktop utility for managing and maintaining Epson printers. EPSON RESETTER reads the
 Windows print subsystem (WMI), the printer port configuration and the network, and presents that information in a
